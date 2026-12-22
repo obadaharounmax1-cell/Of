@@ -394,6 +394,45 @@ const HOT_ANIME_DATA = {
 
   animes: [
     {
+      id: 'zeke-list',
+      title: 'حكاية زيك الشبح الشمالي',
+      cover: null,
+      description: 'قائمة تشغيل تجريبية من 27 فيديو على يوتيوب.',
+      categories: [],
+      year: null,
+      seasons: 1,
+      episodes: [
+        { id: 'zk-all', number: 1, title: 'قائمة التشغيل كاملة', date: '2026-12-23',
+          youtube: 'https://youtube.com/playlist?list=PLrGBysP_AKcHOrXqE3rsc3VNZl4unCOKn', sources: [], subtitle: null }
+      ]
+    },
+    {
+      id: 'sintel-demo',
+      title: 'Sintel (تجريبي)',
+      cover: 'https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg',
+      description: 'فيلم رسوم متحركة قصير مفتوح الترخيص من Blender Foundation، أضيف لتجربة المشغل.',
+      categories: ['فانتازيا'],
+      year: 2010,
+      seasons: 1,
+      episodes: [
+        { id: 'sintel-01', number: 1, title: 'الفيلم كاملاً', date: '2026-12-23',
+          youtube: 'https://youtu.be/eRsGyueVLvQ', sources: [], subtitle: null }
+      ]
+    },
+    {
+      id: 'scythe-demon',
+      title: 'شيطان المنجل',
+      cover: 'https://i.ytimg.com/vi/7voGQ0eNWu8/hqdefault.jpg',
+      description: 'شاهد الحلقة 21 من أنمي شيطان المنجل.',
+      categories: [],
+      year: null,
+      seasons: 1,
+      episodes: [
+        { id: 'sd-21', number: 21, title: 'الحلقة 21', date: '2026-12-23',
+          youtube: 'https://youtu.be/7voGQ0eNWu8', sources: [], subtitle: null }
+      ]
+    },
+    {
       id: 'ninja-blade',
       title: 'نصل النينجا',
       cover: null,
@@ -595,6 +634,22 @@ const Player = (() => {
     bigPlay.classList.add('hidden');
 
     const ep = state.episode;
+    // حلقة من يوتيوب: يقبل الرابط الكامل أو معرّف الفيديو
+    const yt = String(ep.youtube || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|^)([\w-]{11})(?:[?&#]|$)/);
+    const list = String(ep.youtube || '').match(/[?&]list=([\w-]+)/); // قائمة تشغيل
+    controls.hidden = !!(yt || list);
+    if (yt || list) {
+      const f = document.createElement('iframe');
+      f.id = 'ytFrame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + (list ? 'videoseries?list=' + list[1] + '&' : yt[1] + '?') + 'autoplay=1&playsinline=1&rel=0';
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      $('playerStage').appendChild(f);
+      spinner.hidden = true;
+      return;
+    }
     const sources = (ep.sources || []).filter(s => s && s.url);
 
     if (!sources.length) {
@@ -898,6 +953,8 @@ const Player = (() => {
   });
 
   function destroyHls() {
+    const frame = $('ytFrame');
+    if (frame) frame.remove();
     if (hls) { hls.destroy(); hls = null; }
     state.quality = null;
     qualityMenu.hidden = true;
