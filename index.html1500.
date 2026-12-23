@@ -39,7 +39,7 @@ ul{list-style:none}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 
 /* الهيدر */
-.header{position:fixed;inset:0 0 auto 0;z-index:50;height:calc(var(--header-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(rgba(0,0,0,.95),rgba(0,0,0,.7))}
+.header{position:fixed;inset:0 0 auto 0;z-index:50;height:calc(var(--header-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#000}
 .brand{display:flex;align-items:center;gap:8px;margin-inline-end:auto}
 .brand-logo{width:30px;height:30px}
 .brand-text{font-weight:900;font-size:18px;direction:ltr}
@@ -350,22 +350,56 @@ select{background:var(--surface-2);color:var(--text);border:0;border-radius:4px;
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 /* =============================================
-   HOT ANIME — بيانات الأنمي + مزامنة فورية
-   ============================================= */
+   HOT ANIME — نظام إدارة البيانات
+   عدّل هذا الملف فقط لإضافة أنميات وحلقات جديدة.
+   =============================================
+
+   بنية الأنمي:
+   {
+     id: string (معرف فريد),
+     title: string,
+     cover: string (رابط صورة) | null,
+     description: string,
+     categories: string[],
+     year: number | null,
+     seasons: number,
+     episodes: [
+       {
+         id: string,
+         number: number,
+         title: string,
+         date: string (YYYY-MM-DD) | null,
+         // مصادر الفيديو: روابط m3u8 أو mp4 قانونية مصرّح بها فقط
+         sources: [
+           { url: string, quality: '360p'|'480p'|'720p'|'1080p', type: 'hls'|'mp4' }
+         ],
+         subtitle: string (رابط ملف .vtt) | null
+       }
+     ]
+   }
+
+   ملاحظة مهمة:
+   الروابط أدناه للعرض التجريبي فقط — استبدلها بمصادر التشغيل
+   الحقيقية القانونية التي تملك حق استخدامها قبل النشر.
+   عند غياب مصدر صالح سيعرض المشغل رسالة خطأ واضحة بدلاً
+   من ادعاء التشغيل.
+============================================= */
+
 const HOT_ANIME_DATA = {
+
   categories: [
     'أكشن', 'مغامرات', 'كوميديا', 'دراما', 'خيال',
     'رومانسي', 'رعب', 'غموض', 'رياضة', 'شونين', 'إيسيكاي', 'فانتازيا'
   ],
+
   animes: [
     {
       id: 'zeke-list',
       title: 'حكاية زيك الشبح الشمالي',
       cover: null,
       description: 'قائمة تشغيل تجريبية من 27 فيديو على يوتيوب.',
-      categories: ['مغامرات', 'فانتازيا'],
-      year: 2026,
-      score: null,
+      categories: [],
+      year: null,
       seasons: 1,
       episodes: [
         { id: 'zk-all', number: 1, title: 'قائمة التشغيل كاملة', date: '2026-12-23',
@@ -379,7 +413,6 @@ const HOT_ANIME_DATA = {
       description: 'فيلم رسوم متحركة قصير مفتوح الترخيص من Blender Foundation، أضيف لتجربة المشغل.',
       categories: ['فانتازيا'],
       year: 2010,
-      score: 7.5,
       seasons: 1,
       episodes: [
         { id: 'sintel-01', number: 1, title: 'الفيلم كاملاً', date: '2026-12-23',
@@ -391,289 +424,25 @@ const HOT_ANIME_DATA = {
       title: 'شيطان المنجل',
       cover: 'https://i.ytimg.com/vi/7voGQ0eNWu8/hqdefault.jpg',
       description: 'شاهد الحلقة 21 من أنمي شيطان المنجل.',
-      categories: ['أكشن', 'خيال'],
-      year: 2026,
-      score: null,
+      categories: [],
+      year: null,
       seasons: 1,
       episodes: [
         { id: 'sd-21', number: 21, title: 'الحلقة 21', date: '2026-12-23',
           youtube: 'https://youtu.be/7voGQ0eNWu8', sources: [], subtitle: null }
       ]
     },
-    {
-      id: 'ninja-blade',
-      title: 'نصل النينجا',
-      cover: null,
-      description: 'فتى يحلم بأن يصبح أعظم نينجا في قريته، يخوض مغامرات مليئة بالتحديات والمواجهات ليحمي من يحبهم ويحقق وعده القديم.',
-      categories: ['أكشن', 'مغامرات', 'شونين'],
-      year: 2023,
-      score: 8.1,
-      seasons: 1,
-      episodes: [
-        { id: 'nb-01', number: 1, title: 'البداية', date: '2026-12-20', sources: [], subtitle: null },
-        { id: 'nb-02', number: 2, title: 'الاختبار الأول', date: '2026-12-21', sources: [], subtitle: null },
-        { id: 'nb-03', number: 3, title: 'المواجهة', date: '2026-12-22', sources: [], subtitle: null }
-      ]
-    },
-    {
-      id: 'crimson-soul',
-      title: 'الروح القرمزية',
-      cover: null,
-      description: 'محارب شاب يكتشف قوة خارقة مخفية في داخله، وعليه أن يتعلم التحكم بها قبل أن تتحكم به وتدمّر كل من حوله.',
-      categories: ['أكشن', 'فانتازيا', 'خيال', 'شونين'],
-      year: 2024,
-      score: 8.4,
-      seasons: 1,
-      episodes: [
-        { id: 'cs-01', number: 1, title: 'الاستيقاظ', date: '2026-12-18', sources: [], subtitle: null },
-        { id: 'cs-02', number: 2, title: 'القوة المحرّمة', date: '2026-12-19', sources: [], subtitle: null }
-      ]
-    },
-    {
-      id: 'another-world-chef',
-      title: 'طاهي العالم الآخر',
-      cover: null,
-      description: 'شاب عادي يجد نفسه في عالم فانتازي، لكن موهبته الوحيدة هي الطبخ! يبدأ رحلة لإبهار سكان العالم الجديد بأطباقه الغريبة.',
-      categories: ['إيسيكاي', 'كوميديا', 'فانتازيا'],
-      year: 2024,
-      score: 7.9,
-      seasons: 1,
-      episodes: [
-        { id: 'aw-01', number: 1, title: 'الاستدعاء', date: '2026-12-15', sources: [], subtitle: null },
-        { id: 'aw-02', number: 2, title: 'أول طبق', date: '2026-12-16', sources: [], subtitle: null }
-      ]
-    },
-    {
-      id: 'midnight-detective',
-      title: 'المحقق الليلي',
-      cover: null,
-      description: 'محقق عبقري يتخصص في قضايا غامضة لا يقوى عليها أحد، تتشابك خيوط كل قضية مع ماضيه المظلم.',
-      categories: ['غموض', 'دراما', 'رعب'],
-      year: 2023,
-      score: 8.2,
-      seasons: 2,
-      episodes: [
-        { id: 'md-01', number: 1, title: 'القضية الأولى', date: '2026-12-10', sources: [], subtitle: null },
-        { id: 'md-02', number: 2, title: 'الشاهد الصامت', date: '2026-12-11', sources: [], subtitle: null }
-      ]
-    },
-    {
-      id: 'sky-ace',
-      title: 'آس السماء',
-      cover: null,
-      description: 'فريق كرة سلة من الثانوية يحلم بالوصول إلى البطولة الوطنية، يواجهون خصوماً أقوياء ويكتشفون معنى الصداقة الحقيقية.',
-      categories: ['رياضة', 'شونين', 'دراما'],
-      year: 2022,
-      score: 7.8,
-      seasons: 3,
-      episodes: [
-        { id: 'sa-01', number: 1, title: 'الفريق الجديد', date: '2026-12-08', sources: [], subtitle: null }
-      ]
-    },
-    {
-      id: 'star-lit-love',
-      title: 'حب تحت النجوم',
-      cover: null,
-      description: 'قصة رومانسية هادئة بين طالبتين في الثانوية تتطور علاقتهما ببطء عبر مواسم الدراسة واللقاءات المصادفة.',
-      categories: ['رومانسي', 'دراما'],
-      year: 2024,
-      score: 8.0,
-      seasons: 1,
-      episodes: [
-        { id: 'sl-01', number: 1, title: 'اللقاء الأول', date: '2026-12-05', sources: [], subtitle: null }
-      ]
-    }
   ]
 };
-
-const AnimeSync = (() => {
-  const CACHE_KEY = 'ha_remote_animes_v2';
-  const TTL_MS = 1000 * 60 * 60 * 12; // 12 ساعة
-  const GENRE_MAP = {
-    Action: 'أكشن', Adventure: 'مغامرات', Comedy: 'كوميديا', Drama: 'دراما',
-    Fantasy: 'فانتازيا', Romance: 'رومانسي', Horror: 'رعب', Mystery: 'غموض',
-    Sports: 'رياضة', 'Sci-Fi': 'خيال', Supernatural: 'خيال', Thriller: 'غموض'
-  };
-
-  function readCache() {
-    try {
-      const raw = localStorage.getItem(CACHE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.items)) return null;
-      return parsed;
-    } catch { return null; }
-  }
-
-  function writeCache(items) {
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
-    } catch {}
-  }
-
-  function mapGenres(genres) {
-    const out = [];
-    (genres || []).forEach(g => {
-      const ar = GENRE_MAP[g];
-      if (ar && !out.includes(ar)) out.push(ar);
-    });
-    return out.length ? out : ['أكشن'];
-  }
-
-  function cleanDesc(htmlOrText) {
-    const txt = String(htmlOrText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    return txt || 'لا يوجد ملخص متاح حالياً لهذا العمل.';
-  }
-
-  function buildEpisodes(animeId, title, count, trailerYt) {
-    const total = Math.max(1, Math.min(Number(count) || 12, 24));
-    const list = [];
-    for (let i = 1; i <= total; i++) {
-      list.push({
-        id: `${animeId}-ep-${i}`,
-        number: i,
-        title: `الحلقة ${i}`,
-        date: '2026-12-20',
-        youtube: i === 1 && trailerYt ? trailerYt : null,
-        sources: [],
-        subtitle: null
-      });
-    }
-    return list;
-  }
-
-  async function fetchAniList() {
-    const query = `
-      query ($page: Int, $perPage: Int) {
-        Page(page: $page, perPage: $perPage) {
-          media(type: ANIME, sort: POPULARITY_DESC) {
-            id
-            title { romaji english native }
-            coverImage { extraLarge large }
-            bannerImage
-            description(asHtml: false)
-            genres
-            averageScore
-            seasonYear
-            episodes
-            trailer { id site }
-          }
-        }
-      }`;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 7000);
-    try {
-      const res = await fetch('https://graphql.anilist.co', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ query, variables: { page: 1, perPage: 50 } }),
-        signal: ctrl.signal
-      });
-      if (!res.ok) throw new Error('AniList HTTP ' + res.status);
-      const json = await res.json();
-      const media = json && json.data && json.data.Page && json.data.Page.media;
-      if (!Array.isArray(media) || !media.length) throw new Error('Empty AniList');
-      return media.map(m => {
-        const title = (m.title && (m.title.english || m.title.romaji || m.title.native)) || ('أنمي ' + m.id);
-        const trailerYt = m.trailer && m.trailer.site === 'youtube' && m.trailer.id
-          ? `https://www.youtube.com/watch?v=${m.trailer.id}` : null;
-        const id = 'al-' + m.id;
-        return {
-          id,
-          title,
-          cover: (m.coverImage && (m.coverImage.extraLarge || m.coverImage.large)) || null,
-          banner: m.bannerImage || null,
-          description: cleanDesc(m.description),
-          categories: mapGenres(m.genres),
-          year: m.seasonYear || null,
-          score: typeof m.averageScore === 'number' ? +(m.averageScore / 10).toFixed(1) : null,
-          seasons: 1,
-          episodes: buildEpisodes(id, title, m.episodes || 12, trailerYt),
-          _remote: true
-        };
-      });
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function fetchJikanFallback() {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 7000);
-    try {
-      const res = await fetch('https://api.jikan.moe/v4/top/anime?page=1&limit=25', { signal: ctrl.signal });
-      if (!res.ok) throw new Error('Jikan HTTP ' + res.status);
-      const json = await res.json();
-      const data = Array.isArray(json && json.data) ? json.data : [];
-      return data.map(m => {
-        const id = 'jk-' + m.mal_id;
-        const title = m.title_english || m.title || ('أنمي ' + m.mal_id);
-        const trailerYt = m.trailer && m.trailer.youtube_id
-          ? `https://www.youtube.com/watch?v=${m.trailer.youtube_id}` : null;
-        return {
-          id,
-          title,
-          cover: (m.images && m.images.jpg && (m.images.jpg.large_image_url || m.images.jpg.image_url)) || null,
-          banner: null,
-          description: cleanDesc(m.synopsis),
-          categories: mapGenres((m.genres || []).map(g => g.name)),
-          year: m.year || null,
-          score: typeof m.score === 'number' ? m.score : null,
-          seasons: 1,
-          episodes: buildEpisodes(id, title, m.episodes || 12, trailerYt),
-          _remote: true
-        };
-      });
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  function mergeIntoData(remoteItems) {
-    if (!Array.isArray(remoteItems) || !remoteItems.length) return;
-    const localItems = HOT_ANIME_DATA.animes.filter(a => !a._remote);
-    const seen = new Set(localItems.map(a => String(a.id)));
-    const merged = [...localItems];
-    remoteItems.forEach(item => {
-      if (!seen.has(String(item.id))) {
-        seen.add(String(item.id));
-        merged.push(item);
-      }
-    });
-    HOT_ANIME_DATA.animes = merged;
-  }
-
-  async function init(onUpdate) {
-    const cached = readCache();
-    if (cached && cached.items.length) {
-      mergeIntoData(cached.items);
-      if (typeof onUpdate === 'function') onUpdate();
-      if (Date.now() - (cached.ts || 0) < TTL_MS) return;
-    }
-
-    try {
-      const items = await fetchAniList();
-      writeCache(items);
-      mergeIntoData(items);
-      if (typeof onUpdate === 'function') onUpdate();
-      return;
-    } catch {}
-
-    try {
-      const items = await fetchJikanFallback();
-      writeCache(items);
-      mergeIntoData(items);
-      if (typeof onUpdate === 'function') onUpdate();
-    } catch {}
-  }
-
-  return { init };
-})();
 </script>
 <script>
 /* =============================================
    HOT ANIME — مشغل الفيديو
-   ============================================= */
+   - HTML5 Video + HLS.js (بث تكيفي عند توفره)
+   - اختيار الجودة، حفظ الموضع، الترجمة، ملء الشاشة
+   - التعامل مع انقطاع الشبكة دون إعادة تحميل الصفحة
+============================================= */
+
 const Player = (() => {
   const $ = id => document.getElementById(id);
   const video = $('video'), spinner = $('spinner'), errorBox = $('playerError'),
@@ -694,8 +463,10 @@ const Player = (() => {
   let hls = null;
   let state = { anime: null, episode: null, quality: null, seekDragging: false, hideTimer: null, retryCount: 0 };
   const MAX_RETRY = 3;
+
   const QUALITY_RANK = { '360p': 1, '480p': 2, '720p': 3, '1080p': 4 };
 
+  /* ---------- الإعدادات ---------- */
   function settings() {
     return {
       defaultQuality: LS.get('ha_quality', 'auto'),
@@ -704,20 +475,21 @@ const Player = (() => {
     };
   }
 
+  /* ---------- فتح المشغل ---------- */
   function open(anime, episode) {
     state.anime = anime;
     state.episode = episode;
     state.retryCount = 0;
     $('playerModal').hidden = false;
     document.body.style.overflow = 'hidden';
-    $('playerTitle').textContent = anime.title + ' — الحلقة ' + episode.number;
+    $('playerTitle').textContent = anime.title + (episode.trailer ? ' — الإعلان' : ' — الحلقة ' + episode.number);
     $('playerMeta').textContent = episode.title || '';
     errorBox.hidden = true;
     bigPlay.classList.remove('hidden');
     if (!(window.history.state && window.history.state.player)) window.history.pushState({ player: true }, '');
     loadEpisode();
     saveHistory();
-    updateEpButtons(anime.episodes.findIndex(e => String(e.id) === String(episode.id)), anime.episodes.length);
+    updateEpButtons(anime.episodes.findIndex(e => e.id === episode.id), anime.episodes.length);
   }
 
   function close() {
@@ -731,6 +503,7 @@ const Player = (() => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
+  /* ---------- تحميل الحلقة ---------- */
   function loadEpisode() {
     destroyHls();
     video.removeAttribute('src');
@@ -739,9 +512,10 @@ const Player = (() => {
     errorBox.hidden = true;
     bigPlay.classList.add('hidden');
 
-    const ep = state.episode || {};
+    const ep = state.episode;
+    // حلقة من يوتيوب: يقبل الرابط الكامل أو معرّف الفيديو
     const yt = String(ep.youtube || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|^)([\w-]{11})(?:[?&#]|$)/);
-    const list = String(ep.youtube || '').match(/[?&]list=([\w-]+)/);
+    const list = String(ep.youtube || '').match(/[?&]list=([\w-]+)/); // قائمة تشغيل
     controls.hidden = !!(yt || list);
     if (yt || list) {
       const f = document.createElement('iframe');
@@ -755,10 +529,10 @@ const Player = (() => {
       spinner.hidden = true;
       return;
     }
-
     const sources = (ep.sources || []).filter(s => s && s.url);
+
     if (!sources.length) {
-      showError('لا تتوفر مصادر بث مباشرة لهذه الحلقة حالياً. يمكنك إضافة رابط HLS/MP4 أو يوتيوب في البيانات.');
+      showError('لا تتوفر مصادر تشغيل لهذه الحلقة بعد. أضف المصادر من ملف js/data.js');
       spinner.hidden = true;
       bigPlay.classList.add('hidden');
       return;
@@ -772,7 +546,7 @@ const Player = (() => {
         hls = new Hls({
           maxBufferLength: 30,
           maxMaxBufferLength: 60,
-          capLevelToPlayerSize: true,
+          capLevelToPlayerSize: true, // ABR: تقييد الجودة حسب حجم الشاشة
           startLevel: settings().saveData ? 0 : -1
         });
         hls.loadSource(src.url);
@@ -795,7 +569,7 @@ const Player = (() => {
           }
         });
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = src.url;
+        video.src = src.url; // Safari يدعم HLS أصلاً
         video.addEventListener('loadedmetadata', resumePosition, { once: true });
         video.play().catch(() => { bigPlay.classList.remove('hidden'); });
       } else {
@@ -822,6 +596,7 @@ const Player = (() => {
     return list.sort((a, b) => (QUALITY_RANK[a.quality] || 0) - (QUALITY_RANK[b.quality] || 0)).pop();
   }
 
+  /* ---------- الجودة (HLS ABR) ---------- */
   function setupHlsQualities() {
     const levels = hls.levels.map((l, i) => ({
       index: i,
@@ -852,6 +627,7 @@ const Player = (() => {
     qualityMenu.hidden = true;
   }
 
+  /* ---------- الترجمة ---------- */
   function attachSubtitle(ep) {
     if (!ep.subtitle) { ccBtn.classList.add('off'); return; }
     ccBtn.classList.remove('off');
@@ -870,6 +646,7 @@ const Player = (() => {
     ccBtn.classList.toggle('off', t.mode !== 'showing');
   };
 
+  /* ---------- حفظ واستئناف الموضع ---------- */
   const posKey = () => 'ha_pos_' + state.episode.id;
   function savePosition() {
     if (!state.episode || !video.duration || video.duration === Infinity) return;
@@ -894,24 +671,24 @@ const Player = (() => {
     setTimeout(() => el.remove(), 2500);
   }
 
+  /* ---------- السجل والسجل المشاهد ---------- */
   function saveHistory() {
     const saved = LS.get('ha_history', []);
     const list = Array.isArray(saved) ? saved.filter(Boolean) : [];
-    const entry = {
-      animeId: state.anime.id, animeTitle: state.anime.title,
+    const entry = { animeId: state.anime.id, animeTitle: state.anime.title,
       epId: state.episode.id, epNumber: state.episode.number, epTitle: state.episode.title,
-      at: new Date().toISOString()
-    };
-    const filtered = list.filter(e => String(e.epId) !== String(entry.epId));
+      at: new Date().toISOString() };
+    const filtered = list.filter(e => e.epId !== entry.epId);
     filtered.unshift(entry);
     LS.set('ha_history', filtered.slice(0, 100));
     document.dispatchEvent(new CustomEvent('ha:history'));
   }
 
+  /* ---------- الحلقات المجاورة ---------- */
   function siblingEpisode(dir) {
     if (!state.anime) return;
     const eps = state.anime.episodes;
-    const i = eps.findIndex(e => String(e.id) === String(state.episode.id));
+    const i = eps.findIndex(e => e.id === state.episode.id);
     const next = eps[i + dir];
     if (!next) return;
     savePosition();
@@ -927,6 +704,7 @@ const Player = (() => {
     epNextBtn.classList.toggle('off', idx >= total - 1);
   }
 
+  /* ---------- واجهة التحكم ---------- */
   function togglePlay() { video.paused ? video.play().catch(() => {}) : video.pause(); }
   playBtn.onclick = togglePlay;
   bigPlay.onclick = togglePlay;
@@ -941,6 +719,7 @@ const Player = (() => {
     showError('تعذّر تحميل الفيديو. قد يكون المصدر غير متاح أو الرابط بحاجة إلى تحديث.');
   };
 
+  // استعادة تلقائية بعد انقطاع مؤقت للشبكة (MP4)
   video.addEventListener('stalled', () => { spinner.hidden = false; });
   video.addEventListener('canplay', () => { spinner.hidden = true; });
 
@@ -961,10 +740,11 @@ const Player = (() => {
     }
   };
 
+  // سحب شريط التقدم (لمس وماوس)
   function seekTo(clientX) {
     if (!isFinite(video.duration)) return;
     const r = seekBar.getBoundingClientRect();
-    const ratio = Math.min(1, Math.max(0, 1 - (clientX - r.left) / r.width));
+    const ratio = Math.min(1, Math.max(0, 1 - (clientX - r.left) / r.width)); // RTL
     video.currentTime = ratio * video.duration;
     seekProgress.style.width = (ratio * 100) + '%';
   }
@@ -979,6 +759,7 @@ const Player = (() => {
   $('back10').onclick = () => { video.currentTime = Math.max(0, video.currentTime - 10); };
   $('fwd10').onclick = () => { video.currentTime = Math.min(video.duration || 0, video.currentTime + 10); };
 
+  // الصوت
   volSlider.oninput = () => { video.volume = +volSlider.value; video.muted = video.volume === 0; syncMuteIcon(); };
   muteBtn.onclick = () => { video.muted = !video.muted; syncMuteIcon(); };
   function syncMuteIcon() {
@@ -986,23 +767,26 @@ const Player = (() => {
     volIcon.toggleAttribute('hidden', muted); mutedIcon.toggleAttribute('hidden', !muted);
   }
 
+  // ملء الشاشة
   fsBtn.onclick = () => {
     const stage = $('playerStage');
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (stage.requestFullscreen) stage.requestFullscreen();
-    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iOS
   };
 
+  // الجودة
   qualityBtn.onclick = e => { e.stopPropagation(); qualityMenu.hidden = !qualityMenu.hidden; };
   document.addEventListener('click', e => {
     if (!qualityMenu.hidden && !qualityMenu.contains(e.target) && e.target !== qualityBtn) qualityMenu.hidden = true;
   });
 
+  // الحلقة التالية تلقائياً
   video.onended = () => {
     savePosition();
     if (settings().autoNext) {
       const eps = state.anime.episodes;
-      const i = eps.findIndex(e => String(e.id) === String(state.episode.id));
+      const i = eps.findIndex(e => e.id === state.episode.id);
       if (i < eps.length - 1) siblingEpisode(1);
     }
   };
@@ -1010,10 +794,12 @@ const Player = (() => {
   epPrevBtn.onclick = () => siblingEpisode(-1);
   epNextBtn.onclick = () => siblingEpisode(1);
 
+  // زر الإغلاق وزر الرجوع في الهاتف يغلقان المشغل دون مغادرة الصفحة
   $('playerClose').onclick = () => window.history.state && window.history.state.player ? window.history.back() : close();
   window.addEventListener('popstate', () => { if (!$('playerModal').hidden) close(); });
   $('retryBtn').onclick = () => { state.retryCount = 0; loadEpisode(); };
 
+  // إخفاء أدوات التحكم تلقائياً
   function showControls() {
     controls.classList.remove('hidden-ui');
     clearTimeout(state.hideTimer);
@@ -1031,8 +817,10 @@ const Player = (() => {
     spinner.hidden = true;
   }
 
+  // حفظ الموضع عند إغلاق التبويب
   window.addEventListener('beforeunload', () => { if (!$('playerModal').hidden) savePosition(); });
 
+  // مراقبة حالة الشبكة
   const netToast = $('netToast');
   window.addEventListener('offline', () => {
     netToast.hidden = false;
@@ -1051,6 +839,7 @@ const Player = (() => {
     qualityMenu.hidden = true;
   }
 
+  // زر الرجوع في الهاتف يغلق المشغل
   window.addEventListener('hashchange', () => { if (!$('playerModal').hidden) close(); });
 
   return { open, close };
@@ -1059,11 +848,13 @@ const Player = (() => {
 <script>
 /* =============================================
    HOT ANIME — منطق التطبيق الرئيسي
-   ============================================= */
+   توجيه Hash بسيط + صفحات + بحث + مفضلة + سجل
+============================================= */
+
 (() => {
   const $ = s => document.querySelector(s);
   const view = $('#view');
-  const DATA = HOT_ANIME_DATA;
+  const DATA = HOT_ANIME_DATA; // const لا يُضاف إلى window
 
   const LS = {
     get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -1071,48 +862,113 @@ const Player = (() => {
     del: k => { try { localStorage.removeItem(k); } catch {} }
   };
 
+  /* ---------- أدوات مساعدة ---------- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-  const getAnime = id => DATA.animes.find(a => String(a.id) === String(id));
+  const getAnime = id => DATA.animes.find(a => a.id === id);
   const asList = v => Array.isArray(v) ? v : [];
   const favList = () => asList(LS.get('ha_favs', []));
-  const isFav = id => favList().some(x => String(x) === String(id));
-  function toggleFav(id) {
+  const isFav = id => favList().includes(id);
+  function toggleFav(id, btn) {
     let f = favList();
-    if (isFav(id)) f = f.filter(x => String(x) !== String(id));
-    else f.push(id);
+    if (f.includes(id)) { f = f.filter(x => x !== id); btn && (btn.innerHTML = favIcon(false)); }
+    else { const a = getAnime(id); if (a && a.raw) LS.set('ha_saved', [...asList(LS.get('ha_saved', [])).filter(m => m.id !== a.raw.id), a.raw]); f.push(id); btn && (btn.innerHTML = favIcon(true)); }
     LS.set('ha_favs', f);
   }
   const favIcon = on => `<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.8 4.2 2.1C13 4.8 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" fill="${on ? '#e63946' : 'none'}" stroke="${on ? '#e63946' : 'currentColor'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
+  // لون ثابت لكل أنمي، يظهر عند غياب صورة الغلاف أو فشلها
   const hue = a => [355, 265, 28, 215, 168, 325][Math.max(0, DATA.animes.indexOf(a)) % 6];
-  const img = a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async">` : '';
-  const thumb = a => `<div class="card-thumb" style="--h:${hue(a)}"><span class="thumb-fallback" data-letter="${esc((a.title || 'أ')[0])}">${esc(a.title)}</span>${img(a)}</div>`;
+  const img = a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async" >` : '';
+  const thumb = a => `<div class="card-thumb" style="--h:${hue(a)}"><span class="thumb-fallback" data-letter="${esc(a.title[0])}">${esc(a.title)}</span>${img(a)}</div>`;
   const posterCard = a => `
-    <article class="card" data-anime-link="${esc(a.id)}" tabindex="0" role="button" aria-label="${esc(a.title)}">
+    <article class="card" data-anime-link="${a.id}" tabindex="0" role="button" aria-label="${esc(a.title)}">
       ${thumb(a)}
-      <div class="card-body">
-        <div class="card-title">${esc(a.title)}</div>
-        <div class="card-sub">${a.episodes.length} حلقة${a.score ? ' • ★ ' + a.score : ''}</div>
-      </div>
+      <div class="card-body"><div class="card-title">${esc(a.title)}</div>
+      <div class="card-sub">${a.remote ? (a.episodes.length ? 'إعلان رسمي' : 'قريباً') : a.episodes.length + ' حلقة'}</div></div>
     </article>`;
+
+  // ===== مكتبة AniList: بيانات وإعلانات رسمية وروابط مشاهدة مرخّصة =====
+  const AR = { Action:'أكشن', Adventure:'مغامرات', Comedy:'كوميديا', Drama:'دراما', Fantasy:'فانتازيا', Horror:'رعب', Mystery:'غموض', Romance:'رومانسي', Sports:'رياضة', 'Sci-Fi':'خيال علمي', 'Slice of Life':'شريحة من الحياة', Supernatural:'خارق للطبيعة', Thriller:'إثارة', Psychological:'نفسي', Mecha:'ميكا', Music:'موسيقى' };
+  const FIELDS = 'id title{romaji english} coverImage{extraLarge} genres seasonYear averageScore description(asHtml:false) trailer{id site} externalLinks{url site type} status format episodes duration season studios(isMain:true){nodes{name}} siteUrl';
+  const https = u => typeof u === 'string' && u.startsWith('https://');
+  function toAnime(m) {
+    const title = m && m.title && (m.title.english || m.title.romaji);
+    if (!title || !Number.isInteger(m.id)) return null;
+    const id = 'al-' + m.id, t = m.trailer;
+    const hasTrailer = t && t.site === 'youtube' && /^[\w-]{11}$/.test(t.id);
+    return {
+      id, raw: m, remote: true, title: String(title),
+      info: [
+        ['النوع', { TV:'مسلسل', TV_SHORT:'مسلسل قصير', MOVIE:'فيلم', SPECIAL:'حلقة خاصة', OVA:'OVA', ONA:'ONA', MUSIC:'موسيقى' }[m.format]],
+        ['الحالة', { FINISHED:'مكتمل', RELEASING:'يُعرض الآن', NOT_YET_RELEASED:'لم يُعرض بعد', CANCELLED:'أُلغي', HIATUS:'متوقف مؤقتاً' }[m.status]],
+        ['عدد الحلقات', Number(m.episodes) || null],
+        ['مدة الحلقة', Number(m.duration) ? Number(m.duration) + ' دقيقة' : null],
+        ['الموسم', { WINTER:'شتاء', SPRING:'ربيع', SUMMER:'صيف', FALL:'خريف' }[m.season]],
+        ['الاستوديو', ((m.studios && m.studios.nodes) || []).map(x => x.name).join('، ')]
+      ].filter(x => x[1]),
+      site: https(m.siteUrl) ? m.siteUrl : null,
+      cover: m.coverImage && https(m.coverImage.extraLarge) ? m.coverImage.extraLarge : null,
+      description: String(m.description || '').replace(/<[^>]*>/g, ' ').slice(0, 600),
+      categories: (m.genres || []).map(g => AR[g]).filter(Boolean),
+      year: Number(m.seasonYear) || null, score: Number(m.averageScore) / 10 || null,
+      links: (m.externalLinks || []).filter(l => l.type === 'STREAMING' && https(l.url)).slice(0, 4),
+      episodes: hasTrailer ? [{ id: id + '-tr', number: 1, trailer: true, title: 'الإعلان الرسمي', youtube: 'https://youtu.be/' + t.id, sources: [] }] : []
+    };
+  }
+  function addMedia(list) {
+    return asList(list).map(m => {
+      const a = toAnime(m);
+      if (!a) return null;
+      const old = getAnime(a.id);
+      if (old) return old;
+      DATA.animes.push(a);
+      return a;
+    }).filter(Boolean);
+  }
+  async function anilist(args, vars, types) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const res = await fetch('https://graphql.anilist.co', {
+        method: 'POST', signal: ctrl.signal, credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: `query${types ? '(' + types + ')' : ''}{Page(perPage:50${vars.page ? ',page:$page' : ''}){media(type:ANIME,isAdult:false,${args}){${FIELDS}}}}`, variables: vars })
+      });
+      if (!res.ok) throw new Error(res.status);
+      return asList((await res.json()).data.Page.media);
+    } finally { clearTimeout(timer); }
+  }
+  // يعيد رسم الصفحة دون القفز لأعلى، ولا يمسح ما يُكتب في البحث
+  function refresh() {
+    if (location.hash === '#/animes' || location.hash.startsWith('#/search') || location.hash.startsWith('#/settings')) return;
+    const y = window.scrollY; route(); window.scrollTo(0, y);
+  }
+  const lib = { sort: 'POPULARITY_DESC', genre: '', page: 0, ids: [], token: 0 };
+  async function loadLibrary() {
+    const cache = LS.get('ha_lib2', null);
+    if (cache && Date.now() - cache.ts < 12 * 36e5) { addMedia(cache.media); return refresh(); }
+    try {
+      const media = await anilist('sort:TRENDING_DESC', {}, '');
+      LS.set('ha_lib2', { ts: Date.now(), media });
+      addMedia(media);
+    } catch { addMedia(cache && cache.media); }
+    refresh();
+  }
 
   function allEpisodes() {
     const out = [];
-    DATA.animes.forEach(a => (a.episodes || []).forEach(e => out.push({ anime: a, ep: e })));
+    DATA.animes.filter(a => !a.remote).forEach(a => a.episodes.forEach(e => out.push({ anime: a, ep: e })));
     return out.sort((x, y) => new Date(y.ep.date || 0) - new Date(x.ep.date || 0));
   }
 
   const epCard = ({ anime, ep }) => `
-    <article class="card" data-anime="${esc(anime.id)}" data-ep="${esc(ep.id)}" tabindex="0" role="button" aria-label="${esc(anime.title)} الحلقة ${ep.number}">
+    <article class="card" data-anime="${anime.id}" data-ep="${ep.id}" tabindex="0" role="button" aria-label="${esc(anime.title)} الحلقة ${ep.number}">
       <div class="card-thumb" style="--h:${hue(anime)}">
         <span class="thumb-fallback" data-letter="${ep.number}"></span>${img(anime)}
         ${isNew(ep.date) ? '<span class="badge">جديد</span>' : ''}
         <span class="badge ep">حلقة ${ep.number}</span>
       </div>
-      <div class="card-body">
-        <div class="card-title">${esc(anime.title)}</div>
-        <div class="card-sub">${esc(ep.title || '')}</div>
-      </div>
+      <div class="card-body"><div class="card-title">${esc(anime.title)}</div>
+      <div class="card-sub">${esc(ep.title || '')}</div></div>
     </article>`;
 
   function isNew(dateStr) {
@@ -1127,51 +983,82 @@ const Player = (() => {
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <p>${msg}</p></div>`;
 
+  /* ---------- الصفحات ---------- */
   const pages = {
+
+    /* — الرئيسية — */
     home() {
-      const f = DATA.animes[0];
-      if (!f) { view.innerHTML = emptyState('لا توجد أنميات متاحة'); return; }
+      const trending = DATA.animes.filter(a => a.remote);
+      const f = trending.find(a => a.cover && a.episodes.length) || DATA.animes[0];
       const seen = new Set();
       const resume = asList(LS.get('ha_history', [])).map(h => {
-        const anime = h && getAnime(h.animeId);
-        const ep = anime && anime.episodes.find(x => String(x.id) === String(h.epId));
-        if (!ep || seen.has(String(anime.id))) return null;
-        const hasPlayable = !!(ep.youtube || (ep.sources && ep.sources.length));
-        if (!hasPlayable) return null;
-        seen.add(String(anime.id));
+        const anime = h && getAnime(h.animeId), ep = anime && anime.episodes.find(x => x.id === h.epId);
+        if (!ep || !(ep.sources || []).length || seen.has(anime.id)) return null;
+        seen.add(anime.id);
         return { anime, ep };
       }).filter(Boolean).slice(0, 10);
-
       const row = (title, list, href) => list.length ? `
         <div class="section-head"><h2 class="section-title">${title}</h2>${href ? `<a href="${href}">عرض الكل</a>` : ''}</div>
         <div class="hscroll">${list.map(posterCard).join('')}</div>` : '';
-
-      const firstEp = f.episodes && f.episodes[0];
       view.innerHTML = `
         <section class="hero" style="--h:${hue(f)}">
-          ${f.cover ? img(f) : `<span class="hero-letter" aria-hidden="true">${esc((f.title || 'أ')[0])}</span>`}
+          ${f.cover ? img(f) : `<span class="hero-letter" aria-hidden="true">${esc(f.title[0])}</span>`}
           <div class="hero-body">
             <h1>${esc(f.title)}</h1>
-            <p class="hero-meta">${esc((f.categories || []).join('، '))}${f.score ? ' • ★ ' + f.score : ''}</p>
+            <p class="hero-meta">${esc(f.categories.join('، '))}</p>
             <p class="hero-desc">${esc(f.description)}</p>
             <div class="hero-actions">
-              ${firstEp ? `<button class="btn btn-red" data-anime="${esc(f.id)}" data-ep="${esc(firstEp.id)}">ابدأ المشاهدة</button>` : ''}
-              <a class="btn btn-ghost" href="#/anime/${encodeURIComponent(f.id)}">التفاصيل</a>
+              ${f.episodes.length ? `<button class="btn btn-red" data-anime="${f.id}" data-ep="${f.episodes[0].id}">${f.remote ? 'شاهد الإعلان' : 'ابدأ المشاهدة'}</button>` : ''}
+              <a class="btn btn-ghost" href="#/anime/${f.id}">التفاصيل</a>
             </div>
           </div>
         </section>
         ${resume.length ? `<h2 class="section-title">تابع المشاهدة</h2><div class="hscroll wide">${resume.map(epCard).join('')}</div>` : ''}
         <h2 class="section-title">آخر الحلقات</h2>
         <div class="hscroll wide">${allEpisodes().slice(0, 15).map(epCard).join('')}</div>
-        ${row('قائمة الأنميات', DATA.animes, '#/animes')}
-        ${['أكشن', 'دراما', 'فانتازيا'].map(c => row(c, DATA.animes.filter(a => (a.categories || []).includes(c)), '#/category/' + encodeURIComponent(c))).join('')}`;
+        ${row('مكتبتي', DATA.animes.filter(a => !a.remote))}
+        ${row('الرائج الآن', trending, '#/animes')}
+        ${['أكشن', 'دراما', 'فانتازيا'].map(c => row(c, DATA.animes.filter(a => a.categories.includes(c)), '#/category/' + encodeURIComponent(c))).join('')}`;
     },
 
     animes() {
-      view.innerHTML = `<h2 class="section-title">قائمة الأنميات (${DATA.animes.length})</h2>
-        <div class="grid">${DATA.animes.map(posterCard).join('')}</div>`;
+      const sorts = { POPULARITY_DESC: 'الأكثر شعبية', TRENDING_DESC: 'الرائج', SCORE_DESC: 'الأعلى تقييماً', START_DATE_DESC: 'الأحدث' };
+      const genres = Object.entries(AR);
+      view.innerHTML = `<h2 class="section-title">مكتبة الأنمي</h2>
+        <div class="chips"><select id="libSort" aria-label="الترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+        <select id="libGenre" aria-label="التصنيف"><option value="">كل التصنيفات</option>${genres.map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+        <div class="grid" id="libGrid" style="margin-top:16px"></div>
+        <div style="text-align:center;padding:20px"><button class="btn btn-red" id="libMore">تحميل المزيد</button></div>`;
+      const sort = $('#libSort'), genre = $('#libGenre'), grid = $('#libGrid'), more = $('#libMore');
+      sort.value = lib.sort; genre.value = lib.genre;
+      const draw = () => { grid.innerHTML = lib.ids.map(getAnime).filter(Boolean).map(posterCard).join(''); };
+      async function load() {
+        const token = ++lib.token;
+        more.disabled = true; more.textContent = 'جارٍ التحميل…';
+        try {
+          const g = lib.genre ? ',genre:$g' : '';
+          const vars = { page: lib.page + 1, s: [lib.sort] };
+          if (lib.genre) vars.g = lib.genre;
+          const media = await anilist('sort:$s' + g, vars, '$page:Int,$s:[MediaSort]' + (lib.genre ? ',$g:String' : ''));
+          if (token !== lib.token || !grid.isConnected) return;
+          lib.page++;
+          addMedia(media).forEach(a => { if (!lib.ids.includes(a.id)) lib.ids.push(a.id); });
+          draw();
+          more.hidden = media.length < 50;
+          more.textContent = 'تحميل المزيد';
+        } catch {
+          if (token !== lib.token || !grid.isConnected) return;
+          more.textContent = 'تعذّر الاتصال، أعد المحاولة';
+        }
+        more.disabled = false;
+      }
+      sort.onchange = genre.onchange = () => { Object.assign(lib, { sort: sort.value, genre: genre.value, page: 0, ids: [] }); draw(); more.hidden = false; load(); };
+      more.onclick = load;
+      draw();
+      if (!lib.page) load();
     },
 
+    /* — التصنيفات — */
     categories(param) {
       if (param) return pages.categoryAnimes(param);
       view.innerHTML = `
@@ -1181,40 +1068,48 @@ const Player = (() => {
     },
 
     categoryAnimes(cat) {
-      const list = DATA.animes.filter(a => (a.categories || []).includes(cat));
+      const list = DATA.animes.filter(a => a.categories.includes(cat));
       view.innerHTML = `
         <h2 class="section-title">${esc(cat)}</h2>
         ${list.length ? `<div class="grid">${list.map(posterCard).join('')}</div>`
         : emptyState('لا توجد أنميات في هذا التصنيف حالياً')}`;
     },
 
+    /* — تفاصيل الأنمي — */
     detail(id) {
       const a = getAnime(id);
-      if (!a) { view.innerHTML = emptyState('الأنمي غير موجود'); return; }
+      if (!a) {
+        view.innerHTML = emptyState('جارٍ التحميل…');
+        const n = Number((/^al-(\d+)$/.exec(id) || [])[1]), missing = () => { view.innerHTML = emptyState('الأنمي غير موجود'); };
+        if (!n) return missing();
+        anilist('id:$id', { id: n }, '$id:Int').then(m => { if (location.hash !== '#/anime/' + id) return; addMedia(m).length ? route() : missing(); }).catch(missing);
+        return;
+      }
       const watched = asList(LS.get('ha_watched', []));
-      const firstEp = a.episodes && a.episodes[0];
       view.innerHTML = `
         <section class="hero" style="--h:${hue(a)}">
-          ${a.cover ? img(a) : `<span class="hero-letter" aria-hidden="true">${esc((a.title || 'أ')[0])}</span>`}
+          ${a.cover ? img(a) : `<span class="hero-letter" aria-hidden="true">${esc(a.title[0])}</span>`}
           <div class="hero-body"><h1>${esc(a.title)}</h1></div>
         </section>
         <div class="detail-info">
           <div class="detail-meta">
             ${a.year ? `<span class="tag">${a.year}</span>` : ''}
-            ${a.score ? `<span class="tag red">★ ${a.score}</span>` : ''}
-            <span class="tag red">${a.seasons || 1} ${a.seasons > 1 ? 'مواسم' : 'موسم'}</span>
-            <span class="tag">${a.episodes.length} حلقة</span>
-            ${(a.categories || []).map(c => `<a class="tag" href="#/category/${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}
+            ${a.remote ? '' : `<span class="tag red">${a.seasons || 1} ${a.seasons > 1 ? 'مواسم' : 'موسم'}</span>
+            <span class="tag">${a.episodes.length} حلقة</span>`}
+            ${a.categories.map(c => `<a class="tag" href="#/category/${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}
           </div>
-          <p class="detail-desc">${esc(a.description || 'لا يوجد وصف.')}</p>
+          <p class="detail-desc" dir="auto">${esc(a.description || 'لا يوجد وصف.')}</p>
         </div>
         <div class="detail-actions">
-          ${firstEp ? `<button class="btn btn-red" data-anime="${esc(a.id)}" data-ep="${esc(firstEp.id)}">شاهد الحلقة ${firstEp.number}</button>` : ''}
+          ${a.episodes.length ? `<button class="btn btn-red" data-anime="${a.id}" data-ep="${a.episodes[0].id}">${a.remote ? 'شاهد الإعلان' : 'شاهد الحلقة ' + a.episodes[0].number}</button>` : ''}
           <button class="btn btn-ghost" id="favBtn">${favIcon(isFav(a.id))} ${isFav(a.id) ? 'في المفضلة' : 'أضف إلى المفضلة'}</button>
         </div>
-        <h2 class="section-title">الحلقات</h2>
+        ${(a.links || []).length ? `<h2 class="section-title">شاهد الحلقات رسمياً</h2><div class="chips">${a.links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.site)}</a>`).join('')}</div>` : ''}
+        ${(a.info || []).length ? `<h2 class="section-title">معلومات الأنمي</h2><div class="settings-list">${a.info.map(([k, v]) => `<div class="setting-row"><span class="s-desc">${k}</span><span class="s-label">${esc(v)}</span></div>`).join('')}</div>` : ''}
+        ${a.site ? `<div class="chips" style="margin-top:12px"><a class="chip" href="${esc(a.site)}" target="_blank" rel="noopener noreferrer">الصفحة على AniList</a></div>` : ''}
+        <h2 class="section-title">${a.remote ? (a.episodes.length ? 'الإعلان' : 'قريباً') : 'الحلقات'}</h2>
         <div class="ep-list" style="--h:${hue(a)}">${a.episodes.map(e => `
-          <div class="ep-item ${watched.includes(e.id) ? 'watched' : ''}" data-anime="${esc(a.id)}" data-ep="${esc(e.id)}" tabindex="0" role="button">
+          <div class="ep-item ${watched.includes(e.id) ? 'watched' : ''}" data-anime="${a.id}" data-ep="${e.id}" tabindex="0" role="button">
             <span class="ep-num">${e.number}</span>
             <span class="ep-info">
               <span class="ep-name">${esc(e.title || 'الحلقة ' + e.number)}</span>
@@ -1230,6 +1125,7 @@ const Player = (() => {
       };
     },
 
+    /* — المفضلة — */
     favorites() {
       const list = favList().map(getAnime).filter(Boolean);
       view.innerHTML = `
@@ -1238,16 +1134,17 @@ const Player = (() => {
         : emptyState('قائمتك المفضلة فارغة — أضف أنميات من صفحة التفاصيل')}`;
     },
 
+    /* — سجل المشاهدة — */
     history() {
+      // لا نعرض من التخزين إلا ما يطابق حلقة موجودة في البيانات
       const hist = asList(LS.get('ha_history', [])).map(h => {
-        const a = h && getAnime(h.animeId);
-        const e = a && a.episodes.find(x => String(x.id) === String(h.epId));
+        const a = h && getAnime(h.animeId), e = a && a.episodes.find(x => x.id === h.epId);
         return e && { animeId: a.id, animeTitle: a.title, epId: e.id, epNumber: e.number, epTitle: e.title, at: h.at };
       }).filter(Boolean);
       view.innerHTML = `
         <h2 class="section-title">سجل المشاهدة</h2>
         ${hist.length ? `<div class="ep-list">${hist.map(h => `
-          <div class="ep-item" data-anime="${esc(h.animeId)}" data-epnum="${esc(h.epId)}" tabindex="0" role="button">
+          <div class="ep-item" data-anime="${h.animeId}" data-epnum="${h.epId}" tabindex="0" role="button">
             <span class="ep-num">${h.epNumber}</span>
             <span class="ep-info">
               <span class="ep-name">${esc(h.animeTitle)} — ${esc(h.epTitle || 'الحلقة ' + h.epNumber)}</span>
@@ -1258,6 +1155,7 @@ const Player = (() => {
         : emptyState('لم تشاهد أي حلقة بعد')}`;
     },
 
+    /* — البحث — */
     search() {
       view.innerHTML = `
         <h2 class="section-title">البحث</h2>
@@ -1271,7 +1169,7 @@ const Player = (() => {
       let t;
       input.addEventListener('input', () => {
         clearTimeout(t);
-        t = setTimeout(() => runSearch(input.value.trim()), 180);
+        t = setTimeout(() => runSearch(input.value.trim()), 600);
       });
       setTimeout(() => input.focus(), 250);
 
@@ -1280,18 +1178,29 @@ const Player = (() => {
         const ql = q.toLowerCase();
         const animeHits = DATA.animes.filter(a =>
           a.title.toLowerCase().includes(ql) ||
-          (a.categories || []).some(c => c.includes(q)));
+          a.categories.some(c => c.includes(q)));
         const epHits = allEpisodes().filter(({ anime, ep }) =>
           (ep.title || '').toLowerCase().includes(ql) ||
-          anime.title.toLowerCase().includes(ql));
+          (anime.title.toLowerCase().includes(ql)));
 
         let html = '';
-        if (animeHits.length) html += `<h2 class="section-title">أنميات</h2><div class="grid">${animeHits.map(posterCard).join('')}</div>`;
-        if (epHits.length) html += `<h2 class="section-title">حلقات</h2><div class="hscroll">${epHits.slice(0, 20).map(epCard).join('')}</div>`;
-        results.innerHTML = html || emptyState('لا توجد نتائج مطابقة لـ «' + esc(q) + '»');
+        if (animeHits.length) {
+          html += `<h2 class="section-title">أنميات</h2><div class="grid">${animeHits.map(posterCard).join('')}</div>`;
+        }
+        if (epHits.length) {
+          html += `<h2 class="section-title">حلقات</h2><div class="hscroll">${epHits.slice(0, 20).map(epCard).join('')}</div>`;
+        }
+        results.innerHTML = html || emptyState('جارٍ البحث…');
+        if (q.length < 2) { if (!html) results.innerHTML = emptyState('اكتب حرفين على الأقل'); return; }
+        anilist('search:$q', { q }, '$q:String').then(media => {
+          if (input.value.trim() !== q || !results.isConnected) return;
+          const found = addMedia(media).filter(a => !animeHits.includes(a));
+          results.innerHTML = html + (found.length ? `<h2 class="section-title">من المكتبة العالمية</h2><div class="grid">${found.map(posterCard).join('')}</div>` : html ? '' : emptyState('لا توجد نتائج'));
+        }).catch(() => { if (!html && results.isConnected) results.innerHTML = emptyState('تعذّر الاتصال بالمكتبة'); });
       }
     },
 
+    /* — الإعدادات — */
     settings() {
       const s = {
         quality: LS.get('ha_quality', 'auto'),
@@ -1299,12 +1208,15 @@ const Player = (() => {
         saveData: LS.get('ha_save_data', false)
       };
       const toggle = (key, val) => LS.set(key, val);
+      // الصفحة المنشورة لا تعرض confirm، فنطلب ضغطة ثانية
       const sure = b => { if (b.dataset.sure) return true; b.dataset.sure = '1'; b.textContent = 'اضغط للتأكيد'; return false; };
       view.innerHTML = `
         <h2 class="section-title">الإعدادات</h2>
         <div class="settings-list">
+
           <div class="setting-row">
-            <div><div class="s-label">جودة الفيديو الافتراضية</div><div class="s-desc">تُستخدم عند فتح أي حلقة جديدة</div></div>
+            <div><div class="s-label">جودة الفيديو الافتراضية</div>
+            <div class="s-desc">تُستخدم عند فتح أي حلقة جديدة</div></div>
             <select id="setQuality">
               <option value="auto" ${s.quality === 'auto' ? 'selected' : ''}>تلقائي</option>
               <option value="360p" ${s.quality === '360p' ? 'selected' : ''}>360p</option>
@@ -1313,20 +1225,27 @@ const Player = (() => {
               <option value="1080p" ${s.quality === '1080p' ? 'selected' : ''}>1080p</option>
             </select>
           </div>
+
           <div class="setting-row">
             <div><div class="s-label">تشغيل الحلقة التالية تلقائياً</div></div>
             <label class="switch"><input type="checkbox" id="setAutonext" ${s.autonext ? 'checked' : ''}><span class="slider"></span></label>
           </div>
+
           <div class="setting-row">
-            <div><div class="s-label">وضع توفير البيانات</div><div class="s-desc">يفضّل الجودات المنخفضة لتوفير استهلاك الإنترنت</div></div>
+            <div><div class="s-label">وضع توفير البيانات</div>
+            <div class="s-desc">يفضّل الجودات المنخفضة لتوفير استهلاك الإنترنت</div></div>
             <label class="switch"><input type="checkbox" id="setSaveData" ${s.saveData ? 'checked' : ''}><span class="slider"></span></label>
           </div>
+
           <div class="setting-row">
-            <div><div class="s-label">مسح سجل المشاهدة</div><div class="s-desc">حذف كل الحلقات المسجّلة ومواضع التوقف</div></div>
+            <div><div class="s-label">مسح سجل المشاهدة</div>
+            <div class="s-desc">حذف كل الحلقات المسجّلة ومواضع التوقف</div></div>
             <button class="btn btn-ghost" id="clearHistory">مسح</button>
           </div>
+
           <div class="setting-row">
-            <div><div class="s-label">مسح المفضلة</div><div class="s-desc">إزالة كل الأنميات من قائمتك المفضلة</div></div>
+            <div><div class="s-label">مسح المفضلة</div>
+            <div class="s-desc">إزالة كل الأنميات من قائمتك المفضلة</div></div>
             <button class="btn btn-ghost" id="clearFavs">مسح</button>
           </div>
         </div>`;
@@ -1349,6 +1268,7 @@ const Player = (() => {
       };
     },
 
+    /* — حول التطبيق — */
     about() {
       view.innerHTML = `
         <h2 class="section-title">حول التطبيق</h2>
@@ -1361,18 +1281,20 @@ const Player = (() => {
             <circle cx="50" cy="50" r="7" fill="#0a0a0a" stroke="#e0e0e0" stroke-width="2"/>
           </svg>
           <h1 style="margin-bottom:4px">HOT <span style="color:var(--red-2)">ANIME</span></h1>
-          <p class="detail-desc" style="margin:10px 0 4px">الإصدار 1.1.0</p>
-          <p class="detail-desc">تطبيق ويب عربي لتصفح الأنمي ومشاهدة الحلقات والمقاطع المدمجة داخل التطبيق، مع تخزين مؤقت ومزامنة تلقائية.</p>
+          <p class="detail-desc" style="margin:10px 0 4px">الإصدار 1.0.0</p>
+          <p class="detail-desc">تطبيق ويب عربي خفيف لمشاهدة الأنمي، مبني بتقنيات HTML5 و CSS3 و JavaScript خالص. يعمل بالكامل داخل المتصفح دون خادم، ويدعم البث التكيفي HLS وجودات متعددة وحفظ مواضع المشاهدة.</p>
+          <p class="detail-desc" style="margin-top:14px;font-size:13px">لإضافة أنميات أو مصادر تشغيل، عدّل ملف <bdo dir="ltr">js/data.js</bdo> — كل مصدر فيديو يجب أن يكون رابطاً قانونياً مصرّحاً باستخدامه.</p>
         </div>`;
     }
   };
 
+  /* ---------- التوجيه ---------- */
   const routes = [
     [/^#?\/?$/, 'home'],
     [/^#\/animes$/, 'animes'],
     [/^#\/categories$/, 'categories'],
     [/^#\/category\/(.+)$/, 'categories'],
-    [/^#\/anime\/([^/]+)$/, 'detail'],
+    [/^#\/anime\/([\w-]+)$/, 'detail'],
     [/^#\/favorites$/, 'favorites'],
     [/^#\/history$/, 'history'],
     [/^#\/search$/, 'search'],
@@ -1397,7 +1319,7 @@ const Player = (() => {
     pages.home();
   }
 
-  function markNav(page) {
+  function markNav(page, param) {
     document.querySelectorAll('[data-nav]').forEach(a => {
       const key = a.dataset.nav;
       a.classList.toggle('active',
@@ -1408,6 +1330,7 @@ const Player = (() => {
     });
   }
 
+  /* ---------- القائمة الجانبية ---------- */
   const sidebar = $('#sidebar'), overlay = $('#overlay');
   function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('open'); }
   function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('open'); }
@@ -1415,11 +1338,12 @@ const Player = (() => {
   overlay.onclick = closeSidebar;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
 
+  /* ---------- أحداث عامة (تفويض) ---------- */
   view.addEventListener('click', e => {
     const epEl = e.target.closest('[data-anime][data-ep]');
     if (epEl) {
       const anime = getAnime(epEl.dataset.anime);
-      const ep = anime && anime.episodes.find(x => String(x.id) === String(epEl.dataset.ep));
+      const ep = anime && anime.episodes.find(x => x.id === epEl.dataset.ep);
       if (anime && ep) {
         const w = asList(LS.get('ha_watched', []));
         if (!w.includes(ep.id)) LS.set('ha_watched', [...w, ep.id]);
@@ -1430,12 +1354,12 @@ const Player = (() => {
     const histEl = e.target.closest('[data-anime][data-epnum]');
     if (histEl) {
       const anime = getAnime(histEl.dataset.anime);
-      const ep = anime && anime.episodes.find(x => String(x.id) === String(histEl.dataset.epnum));
+      const ep = anime && anime.episodes.find(x => x.id === histEl.dataset.epnum);
       if (anime && ep) Player.open(anime, ep);
       return;
     }
     const linkEl = e.target.closest('[data-anime-link]');
-    if (linkEl) { location.hash = '#/anime/' + encodeURIComponent(linkEl.dataset.animeLink); }
+    if (linkEl) { location.hash = '#/anime/' + linkEl.dataset.animeLink; }
   });
 
   view.addEventListener('keydown', e => {
@@ -1446,13 +1370,11 @@ const Player = (() => {
   });
 
   window.addEventListener('hashchange', route);
+  // صورة غلاف معطوبة: تُحذف ليظهر الملصق البديل
   view.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
-
-  // تشغيل فوري للبيانات المحلية ثم مزامنة خلفية صامتة
+  addMedia(LS.get('ha_saved', []));
   route();
-  AnimeSync.init(() => {
-    if ($('#playerModal') && $('#playerModal').hidden) route();
-  });
+  loadLibrary();
 })();
 </script>
 </body>
