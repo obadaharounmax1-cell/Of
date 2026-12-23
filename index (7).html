@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="app-version" content="3.1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; media-src https: blob:; connect-src https:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="HOT ANIME - منصة عربية لمشاهدة الأنمي">
+<title>HOT ANIME | هوت أنمي</title>
+<meta name="claude:search" content="HOT ANIME هو تطبيق عربي لتصفح الأنمي بواجهة داكنة تشبه منصات البث. يمكن تصفح الأنميات والتصنيفات والبحث فيها وحفظ المفضلة.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjZTUyMDJlIiBkPSJNNTAgNTAgNTggOCA1MCAyMiA0MiA4Wk01MCA1MCA5MiA1OCA3OCA1MCA5MiA0MlpNNTAgNTAgNDIgOTIgNTAgNzggNTggOTJaTTUwIDUwIDggNDIgMjIgNTAgOCA1OFoiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI3IiBmaWxsPSIjMDAwIiBzdHJva2U9IiNlZWUiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPgo=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* HOT ANIME — واجهة سينمائية: أسود صافٍ، أحمر، ملصقات كبيرة */
+:root{
+  --bg:#000; --surface:#141519; --surface-2:#23252b; --line:#2a2c33;
+  --red:#e5202e; --red-2:#ff4552; --text:#fff; --muted:#a0a3ad;
+  --header-h:58px; --tabs-h:62px; --pad:16px; --font:'Cairo',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font-family:var(--font);direction:rtl;overflow-x:hidden;min-height:100vh}
+svg{width:24px;height:24px;flex-shrink:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+
+/* البداية */
+.splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:splashOut .4s ease 1.1s forwards;pointer-events:none}
+.splash-logo{width:84px;height:84px}
+.shuriken-spin{transform-origin:50% 50%;animation:spin 1.1s ease-in-out infinite}
+.splash-title,.brand-text b,.sidebar-head b{font-weight:900}
+.splash-title span,.brand-text b,.sidebar-head b{color:var(--red-2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+
+/* الهيدر */
+.header{position:fixed;inset:0 0 auto 0;z-index:50;height:calc(var(--header-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#000}
+.brand{display:flex;align-items:center;gap:8px;margin-inline-end:auto}
+.brand-logo{width:30px;height:30px}
+.brand-text{font-weight:900;font-size:18px;direction:ltr}
+.top-nav{display:none}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:var(--surface-2)}
+
+/* القائمة الجانبية */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);opacity:0;visibility:hidden;transition:.25s}
+.overlay.open{opacity:1;visibility:visible}
+.sidebar{position:fixed;inset:0 0 0 auto;z-index:70;width:min(290px,82vw);background:var(--surface);transform:translateX(105%);visibility:hidden;transition:.28s;display:flex;flex-direction:column}
+.sidebar.open{transform:none;visibility:visible}
+.sidebar-head{display:flex;align-items:center;gap:10px;padding:20px 18px;font-weight:900;font-size:19px;border-bottom:1px solid var(--line)}
+.sidebar-menu{flex:1;overflow-y:auto;padding:8px 0}
+.sidebar-menu a{display:flex;align-items:center;gap:14px;padding:13px 18px;font-weight:700;color:var(--muted);border-inline-start:3px solid transparent}
+.sidebar-menu a.active{color:var(--text);background:var(--surface-2);border-color:var(--red)}
+.sidebar-foot{padding:14px;text-align:center;color:var(--muted);font-size:12px}
+
+/* الشريط السفلي */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:40;height:calc(var(--tabs-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--muted)}
+.tabs a.active{color:var(--red-2)}
+
+/* المحتوى */
+.view{max-width:1280px;margin:0 auto;min-height:100vh;padding:calc(var(--header-h) + env(safe-area-inset-top) + 8px) 0 calc(var(--tabs-h) + 32px)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;padding-inline-end:var(--pad)}
+.section-head a{color:var(--red-2);font-weight:700;font-size:13px}
+.section-title{font-size:19px;font-weight:900;padding:22px var(--pad) 12px}
+
+/* البانر الرئيسي */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:min(68vh,560px);margin-top:calc(-1 * (var(--header-h) + env(safe-area-inset-top) + 8px));padding:90px var(--pad) 24px;overflow:hidden;
+  background:linear-gradient(150deg,hsl(var(--h) 75% 36%),hsl(calc(var(--h) + 40) 70% 10%) 65%,#000)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.75) 70%,#000)}
+.hero-letter{position:absolute;inset-inline-end:4%;top:12%;font-size:min(55vw,300px);font-weight:900;line-height:1.3;color:rgba(255,255,255,.1)}
+.hero-body{position:relative;z-index:1;max-width:520px}
+.hero h1{font-size:clamp(30px,8vw,52px);font-weight:900;line-height:1.35}
+.hero-meta{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:8px}
+.hero p.hero-desc{font-size:14px;line-height:1.8;color:#d6d7dc;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:16px}
+.hero-actions{display:flex;gap:10px}
+.hero-actions .btn-red{flex:1;max-width:260px}
+
+/* الملصقات والبطاقات */
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:0 var(--pad) 4px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .card{flex:0 0 138px;scroll-snap-align:start}
+.hscroll.wide .card{flex-basis:236px}
+.hscroll.wide .card-thumb{aspect-ratio:16/9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 12px;padding:0 var(--pad)}
+.card{position:relative;cursor:pointer;min-width:0}
+.card-thumb{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:6px;background:linear-gradient(155deg,hsl(var(--h) 70% 42%),hsl(calc(var(--h) + 45) 65% 11%))}
+.card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.thumb-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-weight:900;font-size:17px;line-height:1.5}
+.thumb-fallback::before{content:attr(data-letter);position:absolute;top:-8px;inset-inline-end:8px;font-size:100px;line-height:1.5;color:rgba(255,255,255,.18)}
+.card:hover .card-thumb{outline:2px solid var(--red);outline-offset:-2px}
+.badge{position:absolute;z-index:2;top:6px;inset-inline-start:6px;background:var(--red);border-radius:4px;padding:1px 8px;font-size:11px;font-weight:900}
+.badge.ep{top:auto;bottom:6px;inset-inline-start:auto;inset-inline-end:6px;background:rgba(0,0,0,.85)}
+.card-body{padding-top:8px}
+.card-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-sub{font-size:12px;color:var(--muted)}
+
+/* التصنيفات والأزرار */
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0 var(--pad)}
+.chip,.tag{background:var(--surface-2);border-radius:999px;font-weight:700}
+.chip{padding:10px 20px;font-size:14px}
+.tag{padding:3px 12px;font-size:12.5px;color:var(--muted)}
+.tag.red{color:var(--red-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 20px;border-radius:4px;font-weight:900;font-size:15px}
+.btn svg{width:20px;height:20px}
+.btn-red{background:var(--red)}
+.btn-ghost{border:2px solid var(--red);color:var(--red-2)}
+
+/* التفاصيل */
+.detail-info{padding:14px var(--pad)}
+.detail-info h1{font-size:26px;font-weight:900}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.detail-desc{color:#c5c7ce;font-size:14.5px;line-height:1.9;max-width:70ch}
+.detail-actions{display:flex;gap:10px;padding:0 var(--pad)}
+.ep-list,.settings-list{display:flex;flex-direction:column;gap:8px;padding:0 var(--pad)}
+.ep-item{display:flex;align-items:center;gap:12px;cursor:pointer;padding:8px;border-radius:6px;background:var(--surface)}
+.ep-item:hover{background:var(--surface-2)}
+.ep-num{width:100px;aspect-ratio:16/9;flex-shrink:0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;background:linear-gradient(150deg,hsl(var(--h,355) 65% 34%),hsl(var(--h,355) 60% 10%))}
+.ep-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.ep-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-sub{font-size:12px;color:var(--muted)}
+.ep-play svg{width:20px;height:20px}
+.watched .ep-num{opacity:.45}
+.watched-dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+/* البحث والإعدادات */
+.search-box{display:flex;align-items:center;gap:10px;margin:0 var(--pad);padding:0 14px;background:var(--surface);border-bottom:2px solid var(--line)}
+.search-box:focus-within{border-color:var(--red)}
+.search-box input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:700 16px var(--font);padding:14px 0}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted);font-weight:700}
+.empty-state svg{width:56px;height:56px;margin:0 auto 12px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--surface);border-radius:6px}
+.s-label{font-weight:700;font-size:14.5px}
+.s-desc{font-size:12px;color:var(--muted)}
+select{background:var(--surface-2);color:var(--text);border:0;border-radius:4px;padding:8px 12px;font:700 13px var(--font)}
+.switch{position:relative;width:48px;height:27px;flex-shrink:0}
+.switch input{opacity:0;position:absolute}
+.slider{position:absolute;inset:0;border-radius:99px;background:var(--surface-2);cursor:pointer}
+.slider::before{content:'';position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+.slider{background:var(--red)}
+.switch input:checked+.slider::before{transform:translateX(-21px)}
+.switch input:focus-visible+.slider{outline:2px solid #fff}
+
+/* المشغل */
+.player-modal{position:fixed;inset:0;z-index:100;background:#000}
+.player-shell{display:flex;flex-direction:column;height:100%}
+.player-top{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+.player-title{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#video{width:100%;height:100%;object-fit:contain}
+.spinner,.player-error{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.spinner{pointer-events:none}
+.spinner svg{width:52px;height:52px}
+.player-error{flex-direction:column;gap:12px;padding:20px;text-align:center;background:#000;z-index:3}
+.player-error svg{width:46px;height:46px;color:var(--red-2)}
+.big-play{position:absolute;width:70px;height:70px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.big-play svg{width:34px;height:34px}
+.big-play.hidden{opacity:0;pointer-events:none}
+.controls{position:absolute;inset:auto 0 0 0;padding:30px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.92));transition:opacity .25s}
+.controls.hidden-ui{opacity:0;pointer-events:none}
+.seek-bar{position:relative;height:20px;display:flex;align-items:center;touch-action:none;cursor:pointer}
+.seek-bar::before,.seek-buffer,.seek-progress{content:'';position:absolute;right:0;height:4px}
+.seek-bar::before{left:0;background:#fff3}
+.seek-buffer{width:0;background:#fff5}
+.seek-progress{width:0;background:var(--red);display:flex;align-items:center;justify-content:flex-end}
+.seek-knob{width:14px;height:14px;flex-shrink:0;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.controls-row{display:flex;flex-wrap:wrap;align-items:center}
+.cbtn{min-width:36px;height:40px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
+.cbtn svg{width:22px;height:22px}
+.cbtn.off{opacity:.4}
+.time{direction:ltr;font-size:12px;font-weight:700;padding:0 4px}
+.spacer{flex:1}
+.vol-slider{display:none;width:80px;accent-color:var(--red)}
+.quality-menu{position:absolute;bottom:72px;left:10px;z-index:4;min-width:130px;background:var(--surface);border-radius:6px;overflow:hidden}
+.quality-menu button{display:block;width:100%;padding:10px 16px;text-align:right;font-weight:700}
+.quality-menu button.active{background:var(--surface-2);color:var(--red-2)}
+.player-meta{padding:10px var(--pad) calc(12px + env(safe-area-inset-bottom));color:var(--muted);font-size:13px}
+.net-toast{position:fixed;inset:calc(var(--header-h) + 8px) 16px auto;z-index:150;background:var(--red);border-radius:6px;padding:12px;text-align:center;font-weight:700;font-size:13px}
+
+/* شريط التحديث اليدوي */
+.update-bar{position:fixed;inset:auto 16px calc(var(--tabs-h) + 12px) 16px;z-index:55;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--red);box-shadow:0 10px 28px rgba(0,0,0,.65);font-size:13.5px;font-weight:700}
+.update-bar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.update-btn{background:var(--red);color:#fff;padding:6px 14px;border-radius:6px;font-size:13px;font-weight:900}
+.update-dismiss{color:var(--muted);padding:6px 8px;font-size:12.5px}
+
+@media (orientation:landscape) and (max-height:500px){.player-meta{display:none}}
+@media (min-width:700px){.vol-slider{display:block}}
+@media (min-width:900px){
+  :root{--pad:40px;--tabs-h:0px}
+  .tabs{display:none}
+  .top-nav{display:flex;gap:26px;margin-inline-end:auto;font-weight:700;color:var(--muted)}
+  .top-nav a.active{color:var(--text)}
+  .brand{margin-inline-end:16px}
+  .hscroll .card{flex-basis:180px}
+  .hscroll.wide .card{flex-basis:300px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  .update-bar{inset:auto 24px 24px auto;max-width:420px;width:calc(100% - 48px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- شاشة البداية -->
+<div id="splash" class="splash">
+  <svg class="splash-logo" viewBox="0 0 100 100" aria-hidden="true">
+    <g class="shuriken-spin">
+      <path d="M50 50 L58 8 L50 22 L42 8 Z" fill="#c1121f"/>
+      <path d="M50 50 L92 58 L78 50 L92 42 Z" fill="#c1121f"/>
+      <path d="M50 50 L42 92 L50 78 L58 92 Z" fill="#c1121f"/>
+      <path d="M50 50 L8 42 L22 50 L8 58 Z" fill="#c1121f"/>
+      <circle cx="50" cy="50" r="7" fill="#0a0a0a" stroke="#e0e0e0" stroke-width="2"/>
+    </g>
+  </svg>
+  <h1 class="splash-title">HOT <span>ANIME</span></h1>
+</div>
+
+<!-- التطبيق -->
+<div id="app" class="app">
+
+  <!-- الهيدر -->
+  <header class="header" id="header">
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a href="#/" class="brand">
+      <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 50 L58 8 L50 22 L42 8 Z" fill="#c1121f"/>
+        <path d="M50 50 L92 58 L78 50 L92 42 Z" fill="#c1121f"/>
+        <path d="M50 50 L42 92 L50 78 L58 92 Z" fill="#c1121f"/>
+        <path d="M50 50 L8 42 L22 50 L8 58 Z" fill="#c1121f"/>
+        <circle cx="50" cy="50" r="7" fill="#0a0a0a" stroke="#e0e0e0" stroke-width="2"/>
+      </svg>
+      <span class="brand-text">HOT <b>ANIME</b></span>
+    </a>
+    <nav class="top-nav"><a href="#/" data-nav="home">الرئيسية</a><a href="#/animes" data-nav="animes">المكتبة</a><a href="#/categories" data-nav="categories">التصنيفات</a><a href="#/favorites" data-nav="favorites">المفضلة</a></nav>
+    <a href="#/search" class="icon-btn" aria-label="بحث">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+  </header>
+
+  <!-- القائمة الجانبية -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+    <div class="sidebar-head">
+      <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 50 L58 8 L50 22 L42 8 Z" fill="#c1121f"/>
+        <path d="M50 50 L92 58 L78 50 L92 42 Z" fill="#c1121f"/>
+        <path d="M50 50 L42 92 L50 78 L58 92 Z" fill="#c1121f"/>
+        <path d="M50 50 L8 42 L22 50 L8 58 Z" fill="#c1121f"/>
+        <circle cx="50" cy="50" r="7" fill="#0a0a0a" stroke="#e0e0e0" stroke-width="2"/>
+      </svg>
+      <span>HOT <b>ANIME</b></span>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>الرئيسية</a></li>
+      <li><a href="#/animes" data-nav="animes"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="14" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>جميع الأنميات</a></li>
+      <li><a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>التصنيفات</a></li>
+      <li><a href="#/favorites" data-nav="favorites"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.8 4.2 2.1C13 4.8 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>المفضلة</a></li>
+      <li><a href="#/history" data-nav="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>سجل المشاهدة</a></li>
+      <li><a href="#/search" data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>البحث</a></li>
+      <li><a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9A7 7 0 0 0 15 5.1L14.7 2.6H9.3L9 5.1a7 7 0 0 0-1.6 1.7l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 1.6 1.7l.3 2.5h5.4l.3-2.5a7 7 0 0 0 1.6-1.7l2.3.9 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>الإعدادات</a></li>
+      <li><a href="#/about" data-nav="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8h.01M11 12h1v4h1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>حول التطبيق</a></li>
+    </ul>
+    <div class="sidebar-foot">الإصدار 3.1</div>
+  </nav>
+
+  <!-- المحتوى -->
+  <main id="view" class="view"></main>
+
+  <nav class="tabs" aria-label="التنقل"><a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>الرئيسية</a><a href="#/animes" data-nav="animes"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="14" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>المكتبة</a><a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>التصنيفات</a><a href="#/favorites" data-nav="favorites"><svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.8 4.2 2.1C13 4.8 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>المفضلة</a><a href="#/history" data-nav="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>السجل</a></nav>
+
+  <!-- مشغل الفيديو -->
+  <div id="playerModal" class="player-modal" hidden>
+    <div class="player-shell">
+      <div class="player-top">
+        <button class="icon-btn" id="playerClose" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+        <div class="player-title" id="playerTitle"></div>
+      </div>
+      <div class="player-stage" id="playerStage">
+        <video id="video" playsinline preload="metadata"></video>
+
+        <!-- مؤشر التحميل -->
+        <div class="spinner" id="spinner" hidden>
+          <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle cx="25" cy="25" r="20" fill="none" stroke="#c1121f" stroke-width="4" stroke-linecap="round" stroke-dasharray="90 40"><animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="0.8s" repeatCount="indefinite"/></circle></svg>
+        </div>
+
+        <!-- رسالة الخطأ -->
+        <div class="player-error" id="playerError" hidden>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <p id="errorText">حدث خطأ في التشغيل</p>
+          <button class="btn btn-red" id="retryBtn">إعادة المحاولة</button>
+        </div>
+
+        <!-- زر التشغيل المركزي -->
+        <button class="big-play" id="bigPlay" aria-label="تشغيل">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        </button>
+
+        <!-- أدوات التحكم -->
+        <div class="controls" id="controls">
+          <div class="seek-bar" id="seekBar">
+            <div class="seek-buffer" id="seekBuffer"></div>
+            <div class="seek-progress" id="seekProgress"><span class="seek-knob"></span></div>
+          </div>
+          <div class="controls-row">
+            <button class="cbtn" id="playBtn" aria-label="تشغيل / إيقاف">
+              <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <button class="cbtn" id="back10" aria-label="رجوع 10 ثوان">
+              <svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>
+            </button>
+            <button class="cbtn" id="fwd10" aria-label="تقدم 10 ثوان">
+              <svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a5 5 0 0 0 5 5h2a7 7 0 0 1-7-7z" transform="scale(-1,1) translate(-24,0)" fill="currentColor"/></svg>
+            </button>
+            <div class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></div>
+            <div class="spacer"></div>
+            <button class="cbtn" id="qualityBtn" aria-label="الجودة">HD</button>
+            <button class="cbtn" id="ccBtn" aria-label="الترجمة">CC</button>
+            <button class="cbtn" id="muteBtn" aria-label="كتم الصوت">
+              <svg id="volIcon" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <svg id="mutedIcon" viewBox="0 0 24 24" hidden><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <input type="range" id="volSlider" class="vol-slider" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت">
+            <button class="cbtn" id="epPrevBtn" aria-label="الحلقة السابقة">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM20 6l-9 6 9 6z" fill="currentColor"/></svg>
+            </button>
+            <button class="cbtn" id="epNextBtn" aria-label="الحلقة التالية">
+              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM4 6l9 6-9 6z" fill="currentColor"/></svg>
+            </button>
+            <button class="cbtn" id="fsBtn" aria-label="ملء الشاشة">
+              <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- قائمة الجودة -->
+        <div class="quality-menu" id="qualityMenu" hidden></div>
+      </div>
+      <div class="player-meta" id="playerMeta"></div>
+    </div>
+  </div>
+
+  <!-- إشعار انقطاع الإنترنت -->
+  <div class="net-toast" id="netToast" hidden>انقطع الاتصال بالإنترنت — تُعرض المكتبة المحفوظة محلياً</div>
+
+  <!-- شريط التحديث اليدوي لـ Service Worker -->
+  <div id="updateBar" class="update-bar" role="status" aria-live="polite" hidden>
+    <span>يتوفر إصدار جديد من HOT ANIME</span>
+    <div class="update-bar-actions">
+      <button type="button" class="update-btn" id="updateApplyBtn">تحديث الآن</button>
+      <button type="button" class="update-dismiss" id="updateDismissBtn" aria-label="تأجيل التحديث">لاحقاً</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =============================================
+   HOT ANIME — البيانات المحلية الأساسية
+============================================= */
+const HOT_ANIME_DATA = {
+  categories: [
+    'أكشن', 'مغامرات', 'كوميديا', 'دراما', 'خيال',
+    'رومانسي', 'رعب', 'غموض', 'رياضة', 'شونين', 'إيسيكاي', 'فانتازيا'
+  ],
+  animes: [
+    {
+      id: 'zeke-list',
+      title: 'حكاية زيك الشبح الشمالي',
+      cover: null,
+      description: 'قائمة تشغيل تجريبية من 27 فيديو على يوتيوب.',
+      categories: [],
+      year: null,
+      seasons: 1,
+      episodes: [
+        { id: 'zk-all', number: 1, title: 'قائمة التشغيل كاملة', date: '2026-12-23',
+          youtube: 'https://youtube.com/playlist?list=PLrGBysP_AKcHOrXqE3rsc3VNZl4unCOKn', sources: [], subtitle: null }
+      ]
+    },
+    {
+      id: 'sintel-demo',
+      title: 'Sintel (تجريبي)',
+      cover: 'https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg',
+      description: 'فيلم رسوم متحركة قصير مفتوح الترخيص من Blender Foundation، أضيف لتجربة المشغل.',
+      categories: ['فانتازيا'],
+      year: 2010,
+      seasons: 1,
+      episodes: [
+        { id: 'sintel-01', number: 1, title: 'الفيلم كاملاً', date: '2026-12-23',
+          youtube: 'https://youtu.be/eRsGyueVLvQ', sources: [], subtitle: null }
+      ]
+    },
+    {
+      id: 'scythe-demon',
+      title: 'شيطان المنجل',
+      cover: 'https://i.ytimg.com/vi/7voGQ0eNWu8/hqdefault.jpg',
+      description: 'شاهد الحلقة 21 من أنمي شيطان المنجل.',
+      categories: [],
+      year: null,
+      seasons: 1,
+      episodes: [
+        { id: 'sd-21', number: 21, title: 'الحلقة 21', date: '2026-12-23',
+          youtube: 'https://youtu.be/7voGQ0eNWu8', sources: [], subtitle: null }
+      ]
+    }
+  ]
+};
+</script>
+
+<script>
+/* =============================================
+   HOT ANIME — مشغل الفيديو (محسّن)
+============================================= */
+if (window.history.state && window.history.state.player) window.history.replaceState(null, '');
+const Player = (() => {
+  const $ = id => document.getElementById(id);
+  const video = $('video'), spinner = $('spinner'), errorBox = $('playerError'),
+        errorText = $('errorText'), bigPlay = $('bigPlay'), controls = $('controls'),
+        seekBar = $('seekBar'), seekProgress = $('seekProgress'), seekBuffer = $('seekBuffer'),
+        curTime = $('curTime'), durTime = $('durTime'),
+        playBtn = $('playBtn'), playIcon = $('playIcon'), pauseIcon = $('pauseIcon'),
+        muteBtn = $('muteBtn'), volIcon = $('volIcon'), mutedIcon = $('mutedIcon'),
+        volSlider = $('volSlider'), fsBtn = $('fsBtn'), qualityBtn = $('qualityBtn'),
+        qualityMenu = $('qualityMenu'), ccBtn = $('ccBtn'),
+        epPrevBtn = $('epPrevBtn'), epNextBtn = $('epNextBtn');
+
+  const LS = {
+    get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  let hls = null;
+  let resumeToastTimer = null;
+  let state = { anime: null, episode: null, quality: null, seekDragging: false, hideTimer: null, retryCount: 0 };
+  const MAX_RETRY = 3;
+  const QUALITY_RANK = { '360p': 1, '480p': 2, '720p': 3, '1080p': 4 };
+
+  function settings() {
+    return {
+      defaultQuality: LS.get('ha_quality', 'auto'),
+      saveData: LS.get('ha_save_data', false),
+      autoNext: LS.get('ha_autonext', true)
+    };
+  }
+
+  function open(anime, episode) {
+    destroyHls();
+    clearTimeout(state.hideTimer);
+    state.anime = anime;
+    state.episode = episode;
+    state.retryCount = 0;
+    $('playerModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('playerTitle').textContent = anime.title + (episode.trailer ? ' — الإعلان' : ' — الحلقة ' + episode.number);
+    $('playerMeta').textContent = episode.title || '';
+    errorBox.hidden = true;
+    bigPlay.classList.remove('hidden');
+    if (!(window.history.state && window.history.state.player)) window.history.pushState({ player: true }, '');
+    loadEpisode();
+    saveHistory();
+    updateEpButtons(anime.episodes.findIndex(e => e.id === episode.id), anime.episodes.length);
+  }
+
+  function close() {
+    savePosition();
+    destroyHls();
+    clearTimeout(state.hideTimer);
+    clearResumeToast();
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    $('playerModal').hidden = true;
+    document.body.style.overflow = '';
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  function loadEpisode() {
+    destroyHls();
+    clearResumeToast();
+    video.removeAttribute('src');
+    while (video.firstChild) video.removeChild(video.firstChild);
+    spinner.hidden = false;
+    errorBox.hidden = true;
+    bigPlay.classList.add('hidden');
+
+    const ep = state.episode;
+    const yt = String(ep.youtube || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|^)([\w-]{11})(?:[?&#]|$)/);
+    const list = String(ep.youtube || '').match(/[?&]list=([\w-]+)/);
+    const isYT = !!(yt || list);
+    controls.hidden = isYT;
+    qualityBtn.hidden = isYT;
+    ccBtn.hidden = isYT;
+
+    if (isYT) {
+      const f = document.createElement('iframe');
+      f.id = 'ytFrame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + (list ? 'videoseries?list=' + list[1] + '&' : yt[1] + '?') + 'autoplay=1&playsinline=1&rel=0';
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      $('playerStage').appendChild(f);
+      spinner.hidden = true;
+      return;
+    }
+
+    const sources = (ep.sources || []).filter(s => s && s.url);
+    if (!sources.length) {
+      showError('لا تتوفر مصادر تشغيل لهذه الحلقة بعد.');
+      spinner.hidden = true;
+      bigPlay.classList.add('hidden');
+      return;
+    }
+
+    if (!window.Hls && sources.some(x => x.type === 'hls' || String(x.url).includes('.m3u8')) && !video.canPlayType('application/vnd.apple.mpegurl')) {
+      const lib = document.createElement('script');
+      lib.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';
+      lib.crossOrigin = 'anonymous';
+      lib.referrerPolicy = 'no-referrer';
+      lib.onload = () => { if (state.episode === ep && !$('playerModal').hidden) loadEpisode(); };
+      lib.onerror = () => { lib.remove(); showError('تعذّر تحميل مشغل البث، أعد المحاولة.'); };
+      document.head.appendChild(lib);
+      return;
+    }
+
+    const src = pickSource(sources);
+    attachSubtitle(ep);
+
+    if (src.type === 'hls' || src.url.includes('.m3u8')) {
+      if (window.Hls && Hls.isSupported()) {
+        hls = new Hls({
+          maxBufferLength: 30,
+          maxMaxBufferLength: 60,
+          capLevelToPlayerSize: true,
+          startLevel: settings().saveData ? 0 : -1
+        });
+        hls.loadSource(src.url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          setupHlsQualities();
+          resumePosition();
+          video.play().catch(() => { bigPlay.classList.remove('hidden'); });
+        });
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (!data.fatal) return;
+          if (data.type === Hls.ErrorTypes.NETWORK_ERROR && state.retryCount < MAX_RETRY) {
+            state.retryCount++;
+            setTimeout(() => hls && hls.startLoad(), 1500 * state.retryCount);
+          } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR && state.retryCount < MAX_RETRY) {
+            state.retryCount++;
+            hls.recoverMediaError();
+          } else {
+            showError('تعذّر تشغيل الفيديو. تحقق من الاتصال أو جرّب جودة أخرى.');
+          }
+        });
+      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = src.url;
+        video.addEventListener('loadedmetadata', resumePosition, { once: true });
+        video.play().catch(() => { bigPlay.classList.remove('hidden'); });
+      } else {
+        showError('متصفحك لا يدعم بث HLS.');
+      }
+    } else {
+      video.src = src.url;
+      video.addEventListener('loadedmetadata', resumePosition, { once: true });
+      video.play().catch(() => { bigPlay.classList.remove('hidden'); });
+    }
+  }
+
+  function pickSource(sources) {
+    const s = settings();
+    let list = [...sources];
+    if (s.saveData) {
+      const low = list.filter(x => QUALITY_RANK[x.quality] <= 2);
+      if (low.length) list = low;
+    }
+    if (s.defaultQuality !== 'auto') {
+      const exact = list.filter(x => x.quality === s.defaultQuality);
+      if (exact.length) return exact[0];
+    }
+    return list.sort((a, b) => (QUALITY_RANK[a.quality] || 0) - (QUALITY_RANK[b.quality] || 0)).pop();
+  }
+
+  function setupHlsQualities() {
+    const levels = hls.levels.map((l, i) => ({
+      index: i,
+      label: l.height ? l.height + 'p' : 'مستوى ' + (i + 1),
+      rank: l.height || 0
+    })).sort((a, b) => b.rank - a.rank);
+
+    qualityMenu.innerHTML = '';
+    const autoBtn = document.createElement('button');
+    autoBtn.textContent = 'تلقائي (ABR)';
+    autoBtn.classList.toggle('active', state.quality === null);
+    autoBtn.onclick = () => { hls.currentLevel = -1; state.quality = null; qualityBtn.textContent = 'AUTO'; markQuality(autoBtn); };
+    qualityMenu.appendChild(autoBtn);
+
+    levels.forEach(lv => {
+      const b = document.createElement('button');
+      b.textContent = lv.label;
+      b.classList.toggle('active', state.quality === lv.index);
+      b.onclick = () => { hls.currentLevel = lv.index; state.quality = lv.index; qualityBtn.textContent = lv.label; markQuality(b); };
+      qualityMenu.appendChild(b);
+    });
+    qualityBtn.textContent = 'AUTO';
+  }
+
+  function markQuality(activeBtn) {
+    qualityMenu.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    activeBtn.classList.add('active');
+    qualityMenu.hidden = true;
+  }
+
+  function attachSubtitle(ep) {
+    if (!ep.subtitle) { ccBtn.classList.add('off'); return; }
+    ccBtn.classList.remove('off');
+    const track = document.createElement('track');
+    track.kind = 'subtitles';
+    track.label = 'العربية';
+    track.srclang = 'ar';
+    track.src = ep.subtitle;
+    track.default = true;
+    video.appendChild(track);
+  }
+  ccBtn.onclick = () => {
+    const t = video.textTracks[0];
+    if (!t) return;
+    t.mode = t.mode === 'showing' ? 'hidden' : 'showing';
+    ccBtn.classList.toggle('off', t.mode !== 'showing');
+  };
+
+  const posKey = () => 'ha_pos_' + state.episode.id;
+  function savePosition() {
+    if (!state.episode || !video.duration || video.duration === Infinity) return;
+    if (video.currentTime > 10 && video.currentTime < video.duration - 5) {
+      LS.set(posKey(), video.currentTime);
+    } else if (video.currentTime >= video.duration - 5) {
+      try { localStorage.removeItem(posKey()); } catch {}
+    }
+  }
+  function resumePosition() {
+    const saved = LS.get(posKey(), 0);
+    if (saved > 5) {
+      video.currentTime = saved;
+      toastResume();
+    }
+  }
+  function clearResumeToast() {
+    clearTimeout(resumeToastTimer);
+    const old = document.getElementById('haResumeToast');
+    if (old) old.remove();
+  }
+  function toastResume() {
+    clearResumeToast();
+    const el = document.createElement('div');
+    el.id = 'haResumeToast';
+    el.textContent = 'تم الاستئناف من آخر نقطة توقفت عندها';
+    el.style.cssText = 'position:absolute;top:14px;right:14px;background:rgba(10,10,10,.85);padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:700;z-index:5;';
+    $('playerStage').appendChild(el);
+    resumeToastTimer = setTimeout(() => el.remove(), 2500);
+  }
+
+  function saveHistory() {
+    const saved = LS.get('ha_history', []);
+    const list = Array.isArray(saved) ? saved.filter(Boolean) : [];
+    const entry = { animeId: state.anime.id, animeTitle: state.anime.title,
+      epId: state.episode.id, epNumber: state.episode.number, epTitle: state.episode.title,
+      at: new Date().toISOString() };
+    const filtered = list.filter(e => e.epId !== entry.epId);
+    filtered.unshift(entry);
+    LS.set('ha_history', filtered.slice(0, 100));
+    document.dispatchEvent(new CustomEvent('ha:history'));
+  }
+
+  function siblingEpisode(dir) {
+    if (!state.anime) return;
+    const eps = state.anime.episodes;
+    const i = eps.findIndex(e => e.id === state.episode.id);
+    const next = eps[i + dir];
+    if (!next) return;
+    savePosition();
+    state.episode = next;
+    $('playerTitle').textContent = state.anime.title + ' — الحلقة ' + next.number;
+    $('playerMeta').textContent = next.title || '';
+    saveHistory();
+    loadEpisode();
+    updateEpButtons(i + dir, eps.length);
+  }
+  function updateEpButtons(idx, total) {
+    epPrevBtn.classList.toggle('off', idx <= 0);
+    epNextBtn.classList.toggle('off', idx >= total - 1);
+  }
+
+  function togglePlay() { video.paused ? video.play().catch(() => {}) : video.pause(); }
+  playBtn.onclick = togglePlay;
+  bigPlay.onclick = togglePlay;
+  video.onclick = () => { controls.classList.contains('hidden-ui') ? showControls() : hideControlsSoon(); };
+
+  video.onplay = () => { playIcon.toggleAttribute('hidden', true); pauseIcon.toggleAttribute('hidden', false); bigPlay.classList.add('hidden'); showControls(); };
+  video.onpause = () => { playIcon.toggleAttribute('hidden', false); pauseIcon.toggleAttribute('hidden', true); bigPlay.classList.remove('hidden'); showControls(); };
+  video.onwaiting = () => { spinner.hidden = false; };
+  video.onplaying = () => { spinner.hidden = true; errorBox.hidden = true; state.retryCount = 0; };
+  video.onerror = () => {
+    if (!video.getAttribute('src')) return;
+    showError('تعذّر تحميل الفيديو. قد يكون المصدر غير متاح أو الرابط بحاجة إلى تحديث.');
+  };
+
+  video.addEventListener('stalled', () => { spinner.hidden = false; });
+  video.addEventListener('canplay', () => { spinner.hidden = true; });
+
+  const fmt = t => {
+    if (!isFinite(t)) return '0:00';
+    t = Math.floor(t);
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return (h ? h + ':' : '') + String(h ? m : m).padStart(h ? 2 : 1, '0') + ':' + String(s).padStart(2, '0');
+  };
+  video.ontimeupdate = () => {
+    if (!state.seekDragging && isFinite(video.duration)) {
+      seekProgress.style.width = (video.currentTime / video.duration * 100) + '%';
+    }
+    curTime.textContent = fmt(video.currentTime);
+    durTime.textContent = fmt(video.duration);
+    if (video.buffered.length && isFinite(video.duration)) {
+      seekBuffer.style.width = (video.buffered.end(video.buffered.length - 1) / video.duration * 100) + '%';
+    }
+  };
+
+  function seekTo(clientX) {
+    if (!isFinite(video.duration)) return;
+    const r = seekBar.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, 1 - (clientX - r.left) / r.width));
+    video.currentTime = ratio * video.duration;
+    seekProgress.style.width = (ratio * 100) + '%';
+  }
+  seekBar.addEventListener('pointerdown', e => {
+    state.seekDragging = true;
+    seekBar.setPointerCapture(e.pointerId);
+    seekTo(e.clientX);
+  });
+  seekBar.addEventListener('pointermove', e => { if (state.seekDragging) seekTo(e.clientX); });
+  seekBar.addEventListener('pointerup', () => { state.seekDragging = false; savePosition(); });
+
+  $('back10').onclick = () => { video.currentTime = Math.max(0, video.currentTime - 10); };
+  $('fwd10').onclick = () => { video.currentTime = Math.min(video.duration || 0, video.currentTime + 10); };
+
+  volSlider.oninput = () => { video.volume = +volSlider.value; video.muted = video.volume === 0; syncMuteIcon(); };
+  muteBtn.onclick = () => { video.muted = !video.muted; syncMuteIcon(); };
+  function syncMuteIcon() {
+    const muted = video.muted || video.volume === 0;
+    volIcon.toggleAttribute('hidden', muted); mutedIcon.toggleAttribute('hidden', !muted);
+  }
+
+  fsBtn.onclick = () => {
+    const stage = $('playerStage');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  };
+
+  qualityBtn.onclick = e => { e.stopPropagation(); qualityMenu.hidden = !qualityMenu.hidden; };
+  document.addEventListener('click', e => {
+    if (!qualityMenu.hidden && !qualityMenu.contains(e.target) && e.target !== qualityBtn) qualityMenu.hidden = true;
+  });
+
+  video.onended = () => {
+    savePosition();
+    if (settings().autoNext) {
+      const eps = state.anime.episodes;
+      const i = eps.findIndex(e => e.id === state.episode.id);
+      if (i < eps.length - 1) siblingEpisode(1);
+    }
+  };
+
+  epPrevBtn.onclick = () => siblingEpisode(-1);
+  epNextBtn.onclick = () => siblingEpisode(1);
+
+  $('playerClose').onclick = () => window.history.state && window.history.state.player ? window.history.back() : close();
+  window.addEventListener('popstate', () => { if (!$('playerModal').hidden) close(); });
+  $('retryBtn').onclick = () => { state.retryCount = 0; loadEpisode(); };
+
+  function showControls() {
+    controls.classList.remove('hidden-ui');
+    clearTimeout(state.hideTimer);
+    state.hideTimer = setTimeout(hideControlsSoon, 3200);
+  }
+  function hideControlsSoon() {
+    if (video.paused) return;
+    controls.classList.add('hidden-ui');
+  }
+  showControls();
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorBox.hidden = false;
+    spinner.hidden = true;
+  }
+
+  window.addEventListener('beforeunload', () => { if (!$('playerModal').hidden) savePosition(); });
+
+  const netToast = $('netToast');
+  window.addEventListener('offline', () => {
+    netToast.hidden = false;
+    if (!$('playerModal').hidden) video.pause();
+  });
+  window.addEventListener('online', () => {
+    netToast.hidden = true;
+    if (!$('playerModal').hidden && errorBox.hidden) video.play().catch(() => {});
+  });
+
+  function destroyHls() {
+    const frame = $('ytFrame');
+    if (frame) frame.remove();
+    if (hls) { hls.destroy(); hls = null; }
+    state.quality = null;
+    qualityMenu.hidden = true;
+  }
+
+  window.addEventListener('hashchange', () => { if (!$('playerModal').hidden) close(); });
+
+  return { open, close };
+})();
+</script>
+
+<script>
+/* =============================================
+   HOT ANIME — منطق التطبيق + IndexedDB آمن + SW
+============================================= */
+(() => {
+  const $ = s => document.querySelector(s);
+  const view = $('#view');
+  const DATA = HOT_ANIME_DATA;
+
+  const LS = {
+    get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del: k => { try { localStorage.removeItem(k); } catch {} }
+  };
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const getAnime = id => DATA.animes.find(a => a.id === id);
+  const asList = v => Array.isArray(v) ? v : [];
+  const favList = () => asList(LS.get('ha_favs', []));
+  const isFav = id => favList().includes(id);
+  function toggleFav(id, btn) {
+    let f = favList();
+    if (f.includes(id)) { f = f.filter(x => x !== id); btn && (btn.innerHTML = favIcon(false)); }
+    else { const a = getAnime(id); remember(a); f.push(id); btn && (btn.innerHTML = favIcon(true)); }
+    LS.set('ha_favs', f);
+  }
+  const favIcon = on => `<svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 21C7 16.5 3 13 3 8.8 3 6 5.2 4 7.8 4c1.7 0 3.2.8 4.2 2.1C13 4.8 14.5 4 16.2 4 18.8 4 21 6 21 8.8c0 4.2-4 7.7-9 12.2z" fill="${on ? '#e63946' : 'none'}" stroke="${on ? '#e63946' : 'currentColor'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
+  // لون ثابت محسوب من معرف الأنمي لا يتغير عند إضافة عناصر جديدة
+  const HUES = [355, 265, 28, 215, 168, 325];
+  const hue = a => {
+    const s = String((a && a.id) || '');
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+    return HUES[Math.abs(h) % HUES.length];
+  };
+  const img = a => a.cover ? `<img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async">` : '';
+  const thumb = a => `<div class="card-thumb" style="--h:${hue(a)}"><span class="thumb-fallback" data-letter="${esc((a.title || '?')[0])}">${esc(a.title)}</span>${img(a)}</div>`;
+  const posterCard = a => `
+    <article class="card" data-anime-link="${a.id}" tabindex="0" role="button" aria-label="${esc(a.title)}">
+      ${thumb(a)}
+      <div class="card-body"><div class="card-title">${esc(a.title)}</div>
+      <div class="card-sub">${a.remote ? (a.score ? '★ ' + a.score : a.year || 'أنمي') : a.episodes.length + ' حلقة'}</div></div>
+    </article>`;
+
+  // ===== مكتبة AniList + IndexedDB دائم بنسخ احتياطية =====
+  const AR = { Action:'أكشن', Adventure:'مغامرات', Comedy:'كوميديا', Drama:'دراما', Fantasy:'فانتازيا', Horror:'رعب', Mystery:'غموض', Romance:'رومانسي', Sports:'رياضة', 'Sci-Fi':'خيال علمي', 'Slice of Life':'شريحة من الحياة', Supernatural:'خارق للطبيعة', Thriller:'إثارة', Psychological:'نفسي', Mecha:'ميكا', Music:'موسيقى' };
+  const FIELDS = 'id title{romaji english} coverImage{extraLarge} genres seasonYear averageScore description(asHtml:false) trailer{id site} externalLinks{url site type} status format episodes duration season studios(isMain:true){nodes{name}} siteUrl idMal updatedAt popularity';
+  const https = u => typeof u === 'string' && u.startsWith('https://');
+
+  function toAnime(m) {
+    const title = m && m.title && (m.title.english || m.title.romaji);
+    const arr = v => asList(v).filter(Boolean);
+    if (!title || !Number.isInteger(m.id)) return null;
+    const id = 'al-' + m.id, t = m.trailer;
+    const hasTrailer = t && t.site === 'youtube' && /^[\w-]{11}$/.test(t.id);
+    return {
+      id, raw: m, remote: true, title: String(title),
+      info: [
+        ['النوع', { TV:'مسلسل', TV_SHORT:'مسلسل قصير', MOVIE:'فيلم', SPECIAL:'حلقة خاصة', OVA:'OVA', ONA:'ONA', MUSIC:'موسيقى' }[m.format]],
+        ['الحالة', { FINISHED:'مكتمل', RELEASING:'يُعرض الآن', NOT_YET_RELEASED:'لم يُعرض بعد', CANCELLED:'أُلغي', HIATUS:'متوقف مؤقتاً' }[m.status]],
+        ['عدد الحلقات', Number(m.episodes) || null],
+        ['مدة الحلقة', Number(m.duration) ? Number(m.duration) + ' دقيقة' : null],
+        ['الموسم', { WINTER:'شتاء', SPRING:'ربيع', SUMMER:'صيف', FALL:'خريف' }[m.season]],
+        ['الاستوديو', arr(m.studios && m.studios.nodes).map(x => x.name).join('، ')]
+      ].filter(x => x[1]),
+      site: https(m.siteUrl) ? m.siteUrl : null,
+      cover: m.coverImage && https(m.coverImage.extraLarge) ? m.coverImage.extraLarge : null,
+      description: String(m.description || '').replace(/<[^>]*>/g, ' ').slice(0, 600),
+      categories: arr(m.genres).map(g => AR[g]).filter(Boolean),
+      year: Number(m.seasonYear) || null, score: Number(m.averageScore) / 10 || null,
+      links: arr(m.externalLinks).filter(l => l.type === 'STREAMING' && https(l.url)).slice(0, 4),
+      episodes: hasTrailer ? [{ id: id + '-tr', number: 1, trailer: true, title: 'الإعلان الرسمي', youtube: 'https://youtu.be/' + t.id, sources: [] }] : [{ id: id + '-e1', number: 1, title: 'الحلقة 1', sources: [] }]
+    };
+  }
+  function remember(a) {
+    if (a && a.raw) LS.set('ha_saved', [...asList(LS.get('ha_saved', [])).filter(m => m && m.id !== a.raw.id), a.raw].slice(-200));
+  }
+
+  const Store = (() => {
+    let opening;
+    const open = () => opening || (opening = new Promise((ok, no) => {
+      const r = indexedDB.open('hot-anime', 2);
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        if (!db.objectStoreNames.contains('anime')) db.createObjectStore('anime', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+        if (!db.objectStoreNames.contains('backups')) db.createObjectStore('backups');
+      };
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => no(r.error);
+    }));
+    const run = async (name, mode, work) => {
+      const tx = (await open()).transaction(name, mode), req = work(tx.objectStore(name));
+      return new Promise((ok, no) => { tx.oncomplete = () => ok(req && req.result); tx.onerror = tx.onabort = () => no(tx.error); });
+    };
+    const valid = m => m && Number.isInteger(m.id) && m.title && (m.title.english || m.title.romaji);
+    return {
+      save: list => run('anime', 'readwrite', st => {
+        asList(list).filter(valid).forEach(m => {
+          const g = st.get(m.id);
+          g.onsuccess = () => { if (!g.result || (m.updatedAt || 0) >= (g.result.updatedAt || 0)) st.put(m); };
+        });
+      }).catch(() => {}),
+      all: () => run('anime', 'readonly', st => st.getAll()).then(asList).catch(() => []),
+      getMeta: () => run('meta', 'readonly', st => st.get('sync')).catch(() => null),
+      setMeta: v => run('meta', 'readwrite', st => st.put(v, 'sync')).catch(() => {}),
+      saveBackup: v => run('backups', 'readwrite', st => st.put(v, 'last_good_rows')).catch(() => {})
+    };
+  })();
+
+  let lastSync = 0;
+  function addMedia(list, fromStore) {
+    if (!fromStore) Store.save(list);
+    return asList(list).map(m => {
+      const a = toAnime(m);
+      if (!a) return null;
+      const old = getAnime(a.id);
+      if (old) {
+        if (old.raw && (m.updatedAt || 0) >= (old.raw.updatedAt || 0)) Object.assign(old, a);
+        return old;
+      }
+      DATA.animes.push(a);
+      return a;
+    }).filter(Boolean);
+  }
+
+  async function anilist(args, vars, types) {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const res = await fetch('https://graphql.anilist.co', {
+        method: 'POST', signal: ctrl.signal, credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: `query${types ? '(' + types + ')' : ''}{Page(perPage:50${vars.page ? ',page:$page' : ''}){media(type:ANIME,isAdult:false,${args}){${FIELDS}}}}`, variables: vars })
+      });
+      if (!res.ok) throw new Error(res.status);
+      return asList((await res.json()).data.Page.media);
+    } finally { clearTimeout(timer); }
+  }
+
+  function refresh() {
+    if (location.hash === '#/animes' || location.hash.startsWith('#/search') || location.hash.startsWith('#/settings')) return;
+    const y = window.scrollY; route(); window.scrollTo(0, y);
+  }
+
+  const lib = { sort: 'POPULARITY_DESC', genre: '', page: 0, ids: [], token: 0 };
+  const ARAB = [[235,'المحقق كونان'],[21,'ون بيس'],[20,'ناروتو'],[1735,'ناروتو شيبودن'],[813,'دراغون بول Z'],[223,'دراغون بول'],[11061,'القناص'],[16498,'هجوم العمالقة'],[1535,'مذكرة الموت'],[269,'بليتش'],[5114,'الخيميائي المعدني'],[170,'سلام دانك'],[38000,'قاتل الشياطين'],[40748,'جوجوتسو كايسن'],[31964,'أكاديمية بطلي'],[30276,'رجل اللكمة الواحدة'],[20583,'هايكيو'],[6702,'فيري تيل'],[34572,'بلاك كلوفر'],[9253,'شتاينز غيت'],[1575,'كود غياس'],[37521,'فينلاند ساغا'],[52991,'فريرين']];
+  const rows = { trending: [], popular: [], top: [], arab: [] };
+  const comingEpisode = id => ({ id: id + '-e1', number: 1, title: 'الحلقة 1', sources: [] });
+  ARAB.forEach(([mal, name]) => DATA.animes.push({ id: 'mal-' + mal, mal, remote: true, title: name, cover: null, description: 'تُحمَّل التفاصيل عند توفر الاتصال.', categories: [], episodes: [comingEpisode('mal-' + mal)] }));
+  rows.arab = ARAB.map(x => 'mal-' + x[0]);
+
+  function fillStubs(list) {
+    asList(list).forEach(m => {
+      const stub = m && getAnime('mal-' + m.idMal), a = toAnime(m);
+      if (stub && a && (!stub.raw || (m.updatedAt || 0) >= (stub.raw.updatedAt || 0))) {
+        Object.assign(stub, a, { id: stub.id, title: stub.title, episodes: a.episodes.map(e => ({ ...e, id: stub.id + '-e1' })) });
+      }
+    });
+  }
+
+  function applyRows(data) {
+    if (!data) return;
+    ['trending', 'popular', 'top'].forEach(k => {
+      const found = addMedia(data[k]);
+      if (found.length) rows[k] = found.map(a => a.id);
+    });
+    if (asList(data.arab).length) {
+      Store.save(data.arab);
+      fillStubs(data.arab);
+    }
+  }
+
+  async function loadStored() {
+    const wait = new Promise(ok => setTimeout(() => ok(null), 2500));
+    const stored = await Promise.race([Promise.all([Store.all(), Store.getMeta()]), wait]);
+    if (stored) {
+      const [media, meta] = stored;
+      addMedia(media, true);
+      fillStubs(media);
+      if (meta) {
+        lastSync = meta.at || 0;
+        ['trending', 'popular', 'top'].forEach(k => {
+          const validIds = asList(meta.rows && meta.rows[k]).filter(getAnime);
+          if (validIds.length) rows[k] = validIds;
+        });
+      }
+    }
+    addMedia(LS.get('ha_saved', []));
+    const old = LS.get('ha_rows', null);
+    if (old && !lastSync && old.data) applyRows(old.data);
+  }
+
+  let syncing = false;
+  async function loadLibrary() {
+    if (syncing || (lastSync && Date.now() - lastSync < 36e5)) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    syncing = true;
+    const page = (name, args) => `${name}:Page(perPage:30){media(type:ANIME,isAdult:false,${args}){${FIELDS}}}`;
+    const query = `{${page('trending', 'sort:TRENDING_DESC')} ${page('popular', 'sort:POPULARITY_DESC')} ${page('top', 'sort:SCORE_DESC')} ${page('arab', 'idMal_in:[' + ARAB.map(x => x[0]) + ']')}}`;
+    try {
+      const res = await fetch('https://graphql.anilist.co', {
+        method: 'POST', credentials: 'omit',
+        signal: AbortSignal.timeout ? AbortSignal.timeout(9000) : undefined,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query })
+      });
+      if (!res.ok) throw new Error(res.status);
+      const json = (await res.json()).data;
+      if (!json) throw new Error('empty');
+      const data = {};
+      Object.keys(rows).forEach(k => { data[k] = asList(json[k] && json[k].media); });
+      const totalNew = Object.values(data).reduce((s, arr) => s + arr.length, 0);
+      if (totalNew > 0) {
+        // نسخة احتياطية من آخر صفوف سليمة قبل التحديث
+        await Store.saveBackup({ at: lastSync, rows: { trending: [...rows.trending], popular: [...rows.popular], top: [...rows.top] } });
+        applyRows(data);
+        lastSync = Date.now();
+        await Store.setMeta({ at: lastSync, version: '3.1', rows: { trending: rows.trending, popular: rows.popular, top: rows.top } });
+        refresh();
+      }
+    } catch {}
+    syncing = false;
+  }
+
+  function allEpisodes() {
+    const out = [];
+    DATA.animes.filter(a => !a.remote).forEach(a => a.episodes.forEach(e => out.push({ anime: a, ep: e })));
+    return out.sort((x, y) => new Date(y.ep.date || 0) - new Date(x.ep.date || 0));
+  }
+
+  const epCard = ({ anime, ep }) => `
+    <article class="card" data-anime="${anime.id}" data-ep="${ep.id}" tabindex="0" role="button" aria-label="${esc(anime.title)} الحلقة ${ep.number}">
+      <div class="card-thumb" style="--h:${hue(anime)}">
+        <span class="thumb-fallback" data-letter="${ep.number}"></span>${img(anime)}
+        ${isNew(ep.date) ? '<span class="badge">جديد</span>' : ''}
+        <span class="badge ep">حلقة ${ep.number}</span>
+      </div>
+      <div class="card-body"><div class="card-title">${esc(anime.title)}</div>
+      <div class="card-sub">${esc(ep.title || '')}</div></div>
+    </article>`;
+
+  function isNew(dateStr) {
+    if (!dateStr) return false;
+    return (Date.now() - new Date(dateStr)) < 7 * 864e5;
+  }
+  function formatDate(d) {
+    try { return new Date(d).toLocaleDateString('ar', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch { return d; }
+  }
+  const emptyState = msg => `<div class="empty-state">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9 9l6 6M15 9l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <p>${msg}</p></div>`;
+
+  /* ---------- الصفحات ---------- */
+  const pages = {
+    home() {
+      const byIds = k => rows[k].map(getAnime).filter(Boolean);
+      const trending = byIds('trending');
+      const f = trending.find(a => a.cover && a.episodes.length) || DATA.animes[0];
+      const seen = new Set();
+      const resume = asList(LS.get('ha_history', [])).map(h => {
+        const anime = h && getAnime(h.animeId), ep = anime && anime.episodes.find(x => x.id === h.epId);
+        if (!ep || !(ep.sources || []).length || seen.has(anime.id)) return null;
+        seen.add(anime.id);
+        return { anime, ep };
+      }).filter(Boolean).slice(0, 10);
+      const row = (title, list, href) => list.length ? `
+        <div class="section-head"><h2 class="section-title">${title}</h2>${href ? `<a href="${href}">عرض الكل</a>` : ''}</div>
+        <div class="hscroll">${list.map(posterCard).join('')}</div>` : '';
+      view.innerHTML = `
+        <section class="hero" style="--h:${hue(f)}">
+          ${f.cover ? img(f) : `<span class="hero-letter" aria-hidden="true">${esc(f.title[0])}</span>`}
+          <div class="hero-body">
+            <h1>${esc(f.title)}</h1>
+            <p class="hero-meta">${esc(f.categories.join('، '))}</p>
+            <p class="hero-desc">${esc(f.description)}</p>
+            <div class="hero-actions">
+              ${f.episodes.length ? `<button class="btn btn-red" data-anime="${f.id}" data-ep="${f.episodes[0].id}">${f.episodes[0] && f.episodes[0].trailer ? 'شاهد الإعلان' : 'ابدأ المشاهدة'}</button>` : ''}
+              <a class="btn btn-ghost" href="#/anime/${f.id}">التفاصيل</a>
+            </div>
+          </div>
+        </section>
+        ${resume.length ? `<h2 class="section-title">تابع المشاهدة</h2><div class="hscroll wide">${resume.map(epCard).join('')}</div>` : ''}
+        <h2 class="section-title">آخر الحلقات</h2>
+        <div class="hscroll wide">${allEpisodes().slice(0, 15).map(epCard).join('')}</div>
+        ${row('مكتبتي', DATA.animes.filter(a => !a.remote))}
+        ${row('🔥 الرائج الآن', trending, '#/animes')}
+        ${row('الأشهر عالمياً', byIds('popular'), '#/animes')}
+        ${row('الأعلى تقييماً عالمياً', byIds('top'), '#/animes')}
+        ${row('مشهورة عند العرب', byIds('arab'))}
+        ${['أكشن', 'دراما', 'فانتازيا'].map(c => row(c, DATA.animes.filter(a => a.categories.includes(c)), '#/category/' + encodeURIComponent(c))).join('')}`;
+    },
+
+    animes() {
+      const sorts = { POPULARITY_DESC: 'الأكثر شعبية', TRENDING_DESC: 'الرائج', SCORE_DESC: 'الأعلى تقييماً', START_DATE_DESC: 'الأحدث' };
+      const genres = Object.entries(AR);
+      view.innerHTML = `<h2 class="section-title">مكتبة الأنمي</h2>
+        <div class="chips"><select id="libSort" aria-label="الترتيب">${Object.entries(sorts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+        <select id="libGenre" aria-label="التصنيف"><option value="">كل التصنيفات</option>${genres.map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+        <p class="card-sub" id="libStatus" style="padding:12px var(--pad) 0"></p>
+        <div class="grid" id="libGrid" style="margin-top:16px"></div>
+        <div style="text-align:center;padding:20px"><button class="btn btn-red" id="libMore">تحميل المزيد</button></div>`;
+      const sort = $('#libSort'), genre = $('#libGenre'), grid = $('#libGrid'), more = $('#libMore');
+      sort.value = lib.sort; genre.value = lib.genre;
+      const draw = () => {
+        const key = { SCORE_DESC: 'score', START_DATE_DESC: 'year' }[lib.sort];
+        const wanted = lib.genre && AR[lib.genre];
+        const rank = a => (key ? a[key] : (a.raw && a.raw.popularity)) || 0;
+        const stored = DATA.animes.filter(a => a.raw && a.id.startsWith('al-') && (!wanted || a.categories.includes(wanted))).sort((x, y) => rank(y) - rank(x));
+        const list = [...new Set([...lib.ids.map(getAnime).filter(Boolean), ...stored])];
+        const shown = list.length || wanted ? list : rows.arab.map(getAnime).filter(Boolean);
+        grid.innerHTML = shown.map(posterCard).join('');
+        $('#libStatus').textContent = 'محفوظ على جهازك: ' + stored.length + (navigator.onLine ? '' : ' • غير متصل، البيانات والصور الجديدة تحتاج إلى الإنترنت');
+      };
+      async function load() {
+        const token = ++lib.token;
+        more.disabled = true; more.textContent = 'جارٍ التحميل…';
+        try {
+          const g = lib.genre ? ',genre:$g' : '';
+          const vars = { page: lib.page + 1, s: [lib.sort] };
+          if (lib.genre) vars.g = lib.genre;
+          const media = await anilist('sort:$s' + g, vars, '$page:Int,$s:[MediaSort]' + (lib.genre ? ',$g:String' : ''));
+          if (token !== lib.token || !grid.isConnected) return;
+          lib.page++;
+          addMedia(media).forEach(a => { if (!lib.ids.includes(a.id)) lib.ids.push(a.id); });
+          draw();
+          more.hidden = media.length < 50;
+          more.textContent = 'تحميل المزيد';
+        } catch {
+          if (token !== lib.token || !grid.isConnected) return;
+          more.textContent = 'تعذّر الاتصال، أعد المحاولة';
+        }
+        more.disabled = false;
+      }
+      new IntersectionObserver((es, o) => {
+        if (!grid.isConnected) return o.disconnect();
+        if (es[0].isIntersecting && lib.page && !more.disabled && !more.hidden && lib.ids.length < 1000 && more.textContent === 'تحميل المزيد') load();
+      }, { rootMargin: '300px' }).observe(more);
+      sort.onchange = genre.onchange = () => { Object.assign(lib, { sort: sort.value, genre: genre.value, page: 0, ids: [] }); draw(); more.hidden = false; load(); };
+      more.onclick = load;
+      draw();
+      if (!lib.page) load();
+    },
+
+    categories(param) {
+      if (param) return pages.categoryAnimes(param);
+      view.innerHTML = `<h2 class="section-title">التصنيفات</h2><div class="chips">${DATA.categories.map(c => `<a class="chip" href="#/category/${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>`;
+    },
+
+    categoryAnimes(cat) {
+      const list = DATA.animes.filter(a => a.categories.includes(cat));
+      view.innerHTML = `<h2 class="section-title">${esc(cat)}</h2>${list.length ? `<div class="grid">${list.map(posterCard).join('')}</div>` : emptyState('لا توجد أنميات في هذا التصنيف حالياً')}`;
+    },
+
+    detail(id) {
+      const a = getAnime(id);
+      if (!a) {
+        view.innerHTML = emptyState('جارٍ التحميل…');
+        const n = Number((/^al-(\d+)$/.exec(id) || [])[1]), missing = () => { view.innerHTML = emptyState('الأنمي غير موجود'); };
+        if (!n) return missing();
+        anilist('id:$id', { id: n }, '$id:Int').then(m => { if (location.hash !== '#/anime/' + id) return; addMedia(m).length ? route() : missing(); }).catch(missing);
+        return;
+      }
+      const watched = asList(LS.get('ha_watched', []));
+      view.innerHTML = `
+        <section class="hero" style="--h:${hue(a)}">
+          ${a.cover ? img(a) : `<span class="hero-letter" aria-hidden="true">${esc(a.title[0])}</span>`}
+          <div class="hero-body"><h1>${esc(a.title)}</h1></div>
+        </section>
+        <div class="detail-info">
+          <div class="detail-meta">
+            ${a.year ? `<span class="tag">${a.year}</span>` : ''}
+            ${a.remote ? '' : `<span class="tag red">${a.seasons || 1} ${a.seasons > 1 ? 'مواسم' : 'موسم'}</span><span class="tag">${a.episodes.length} حلقة</span>`}
+            ${a.categories.map(c => `<a class="tag" href="#/category/${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}
+          </div>
+          <p class="detail-desc" dir="auto">${esc(a.description || 'لا يوجد وصف.')}</p>
+        </div>
+        <div class="detail-actions">
+          ${a.episodes.length ? `<button class="btn btn-red" data-anime="${a.id}" data-ep="${a.episodes[0].id}">${a.episodes[0].trailer ? 'شاهد الإعلان' : 'شاهد الحلقة ' + a.episodes[0].number}</button>` : ''}
+          <button class="btn btn-ghost" id="favBtn">${favIcon(isFav(a.id))} ${isFav(a.id) ? 'في المفضلة' : 'أضف إلى المفضلة'}</button>
+        </div>
+        ${(a.links || []).length ? `<h2 class="section-title">شاهد الحلقات رسمياً</h2><div class="chips">${a.links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.site)}</a>`).join('')}</div>` : ''}
+        ${(a.info || []).length ? `<h2 class="section-title">معلومات الأنمي</h2><div class="settings-list">${a.info.map(([k, v]) => `<div class="setting-row"><span class="s-desc">${k}</span><span class="s-label">${esc(v)}</span></div>`).join('')}</div>` : ''}
+        ${a.site ? `<div class="chips" style="margin-top:12px"><a class="chip" href="${esc(a.site)}" target="_blank" rel="noopener noreferrer">الصفحة على AniList</a></div>` : ''}
+        <h2 class="section-title">${a.remote ? (a.episodes[0].trailer ? 'الإعلان' : 'الحلقات') : 'الحلقات'}</h2>
+        <div class="ep-list" style="--h:${hue(a)}">${a.episodes.map(e => `
+          <div class="ep-item ${watched.includes(e.id) ? 'watched' : ''}" data-anime="${a.id}" data-ep="${e.id}" tabindex="0" role="button">
+            <span class="ep-num">${e.number}</span>
+            <span class="ep-info">
+              <span class="ep-name">${esc(e.title || 'الحلقة ' + e.number)}</span>
+              <span class="ep-sub">${e.date ? formatDate(e.date) : ''}${e.subtitle ? ' • مترجمة' : ''}${(e.sources || []).length ? ' • ' + (e.sources || []).map(s => s.quality).join(' / ') : ''}</span>
+            </span>
+            ${watched.includes(e.id) ? '<span class="watched-dot"></span>' : ''}
+            <span class="ep-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </div>`).join('')}</div>`;
+      $('#favBtn').onclick = ev => {
+        toggleFav(a.id);
+        ev.currentTarget.innerHTML = favIcon(isFav(a.id)) + (isFav(a.id) ? ' في المفضلة' : ' أضف إلى المفضلة');
+      };
+    },
+
+    favorites() {
+      const list = favList().map(getAnime).filter(Boolean);
+      view.innerHTML = `<h2 class="section-title">المفضلة</h2>${list.length ? `<div class="grid">${list.map(posterCard).join('')}</div>` : emptyState('قائمتك المفضلة فارغة — أضف أنميات من صفحة التفاصيل')}`;
+    },
+
+    history() {
+      const hist = asList(LS.get('ha_history', [])).map(h => {
+        const a = h && getAnime(h.animeId), e = a && a.episodes.find(x => x.id === h.epId);
+        return e && { animeId: a.id, animeTitle: a.title, epId: e.id, epNumber: e.number, epTitle: e.title, at: h.at };
+      }).filter(Boolean);
+      view.innerHTML = `<h2 class="section-title">سجل المشاهدة</h2>${hist.length ? `<div class="ep-list">${hist.map(h => `
+          <div class="ep-item" data-anime="${h.animeId}" data-epnum="${h.epId}" tabindex="0" role="button">
+            <span class="ep-num">${h.epNumber}</span>
+            <span class="ep-info">
+              <span class="ep-name">${esc(h.animeTitle)} — ${esc(h.epTitle || 'الحلقة ' + h.epNumber)}</span>
+              <span class="ep-sub">${formatDate(h.at)}</span>
+            </span>
+            <span class="ep-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </div>`).join('')}</div>` : emptyState('لم تشاهد أي حلقة بعد')}`;
+    },
+
+    search() {
+      view.innerHTML = `
+        <h2 class="section-title">البحث</h2>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="ابحث عن أنمي، حلقة، أو تصنيف…" autocomplete="off">
+        </div>
+        <div id="searchResults"><div class="empty-state"><p>اكتب للبحث في ${DATA.animes.length} أنمي</p></div></div>`;
+      const input = $('#searchInput'), results = $('#searchResults');
+      let t;
+      input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => runSearch(input.value.trim()), 600); });
+      setTimeout(() => input.focus(), 250);
+      function runSearch(q) {
+        if (!q) { results.innerHTML = `<div class="empty-state"><p>اكتب للبحث في ${DATA.animes.length} أنمي</p></div>`; return; }
+        const ql = q.toLowerCase();
+        const animeHits = DATA.animes.filter(a => a.title.toLowerCase().includes(ql) || a.categories.some(c => c.includes(q)));
+        const epHits = allEpisodes().filter(({ anime, ep }) => (ep.title || '').toLowerCase().includes(ql) || (anime.title.toLowerCase().includes(ql)));
+        let html = '';
+        if (animeHits.length) html += `<h2 class="section-title">أنميات</h2><div class="grid">${animeHits.map(posterCard).join('')}</div>`;
+        if (epHits.length) html += `<h2 class="section-title">حلقات</h2><div class="hscroll">${epHits.slice(0, 20).map(epCard).join('')}</div>`;
+        results.innerHTML = html || emptyState('جارٍ البحث…');
+        if (q.length < 2) { if (!html) results.innerHTML = emptyState('اكتب حرفين على الأقل'); return; }
+        anilist('search:$q', { q }, '$q:String').then(media => {
+          if (input.value.trim() !== q || !results.isConnected) return;
+          const found = addMedia(media).filter(a => !animeHits.includes(a));
+          results.innerHTML = html + (found.length ? `<h2 class="section-title">من المكتبة العالمية</h2><div class="grid">${found.map(posterCard).join('')}</div>` : html ? '' : emptyState('لا توجد نتائج'));
+        }).catch(() => { if (!html && results.isConnected) results.innerHTML = emptyState('تعذّر الاتصال بالمكتبة'); });
+      }
+    },
+
+    settings() {
+      const s = { quality: LS.get('ha_quality', 'auto'), autonext: LS.get('ha_autonext', true), saveData: LS.get('ha_save_data', false) };
+      const toggle = (key, val) => LS.set(key, val);
+      const sure = b => { if (b.dataset.sure) return true; b.dataset.sure = '1'; b.textContent = 'اضغط للتأكيد'; return false; };
+      view.innerHTML = `
+        <h2 class="section-title">الإعدادات</h2>
+        <div class="settings-list">
+          <div class="setting-row"><div><div class="s-label">جودة الفيديو الافتراضية</div><div class="s-desc">تُستخدم عند فتح أي حلقة جديدة</div></div>
+            <select id="setQuality"><option value="auto" ${s.quality === 'auto' ? 'selected' : ''}>تلقائي</option><option value="360p" ${s.quality === '360p' ? 'selected' : ''}>360p</option><option value="480p" ${s.quality === '480p' ? 'selected' : ''}>480p</option><option value="720p" ${s.quality === '720p' ? 'selected' : ''}>720p</option><option value="1080p" ${s.quality === '1080p' ? 'selected' : ''}>1080p</option></select>
+          </div>
+          <div class="setting-row"><div><div class="s-label">تشغيل الحلقة التالية تلقائياً</div></div>
+            <label class="switch"><input type="checkbox" id="setAutonext" ${s.autonext ? 'checked' : ''}><span class="slider"></span></label>
+          </div>
+          <div class="setting-row"><div><div class="s-label">وضع توفير البيانات</div><div class="s-desc">يفضّل الجودات المنخفضة لتوفير استهلاك الإنترنت</div></div>
+            <label class="switch"><input type="checkbox" id="setSaveData" ${s.saveData ? 'checked' : ''}><span class="slider"></span></label>
+          </div>
+          <div class="setting-row"><div><div class="s-label">مسح سجل المشاهدة</div><div class="s-desc">حذف كل الحلقات المسجّلة ومواضع التوقف</div></div>
+            <button class="btn btn-ghost" id="clearHistory">مسح</button>
+          </div>
+          <div class="setting-row"><div><div class="s-label">مسح المفضلة</div><div class="s-desc">إزالة كل الأنميات من قائمتك المفضلة</div></div>
+            <button class="btn btn-ghost" id="clearFavs">مسح</button>
+          </div>
+        </div>`;
+      $('#setQuality').onchange = e => toggle('ha_quality', e.target.value);
+      $('#setAutonext').onchange = e => toggle('ha_autonext', e.target.checked);
+      $('#setSaveData').onchange = e => toggle('ha_save_data', e.target.checked);
+      $('#clearHistory').onclick = e => {
+        if (sure(e.target)) {
+          try { Object.keys(localStorage).filter(k => k.startsWith('ha_pos_')).forEach(LS.del); } catch {}
+          LS.del('ha_history'); LS.del('ha_watched');
+          e.target.textContent = 'تم المسح';
+        }
+      };
+      $('#clearFavs').onclick = e => {
+        if (sure(e.target)) {
+          LS.del('ha_favs'); LS.del('ha_saved');
+          e.target.textContent = 'تم المسح';
+        }
+      };
+    },
+
+    about() {
+      view.innerHTML = `
+        <h2 class="section-title">حول التطبيق</h2>
+        <div class="detail-info" style="text-align:center;padding-top:30px">
+          <svg class="brand-logo" viewBox="0 0 100 100" style="width:80px;height:80px;margin:0 auto 16px">
+            <path d="M50 50 L58 8 L50 22 L42 8 Z" fill="#c1121f"/><path d="M50 50 L92 58 L78 50 L92 42 Z" fill="#c1121f"/><path d="M50 50 L42 92 L50 78 L58 92 Z" fill="#c1121f"/><path d="M50 50 L8 42 L22 50 L8 58 Z" fill="#c1121f"/>
+            <circle cx="50" cy="50" r="7" fill="#0a0a0a" stroke="#e0e0e0" stroke-width="2"/>
+          </svg>
+          <h1 style="margin-bottom:4px">HOT <span style="color:var(--red-2)">ANIME</span></h1>
+          <p class="detail-desc" style="margin:10px 0 4px">الإصدار 3.1</p>
+          <p class="detail-desc">تطبيق ويب عربي خفيف لمشاهدة الأنمي مع تخزين دائم في IndexedDB، ودعم العمل دون إنترنت عبر Service Worker، وتحديث يدوي آمن دون مقاطعة المشاهدة.</p>
+        </div>`;
+    }
+  };
+
+  /* ---------- التوجيه ---------- */
+  const routes = [
+    [/^#?\/?$/, 'home'],
+    [/^#\/animes$/, 'animes'],
+    [/^#\/categories$/, 'categories'],
+    [/^#\/category\/(.+)$/, 'categories'],
+    [/^#\/anime\/([\w-]+)$/, 'detail'],
+    [/^#\/favorites$/, 'favorites'],
+    [/^#\/history$/, 'history'],
+    [/^#\/search$/, 'search'],
+    [/^#\/settings$/, 'settings'],
+    [/^#\/about$/, 'about']
+  ];
+
+  function route() {
+    const hash = location.hash || '#/';
+    closeSidebar();
+    window.scrollTo(0, 0);
+    for (const [re, page] of routes) {
+      const m = hash.match(re);
+      if (m) {
+        let param = m[1];
+        try { param = param && decodeURIComponent(param); } catch { param = undefined; }
+        (pages[page] || pages.home)(param);
+        markNav(page);
+        return;
+      }
+    }
+    pages.home();
+  }
+
+  function markNav(page) {
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      const key = a.dataset.nav;
+      a.classList.toggle('active',
+        key === page ||
+        (page === 'categories' && key === 'categories') ||
+        (page === 'detail' && key === 'animes') ||
+        (page === 'home' && key === 'home'));
+    });
+  }
+
+  /* ---------- القائمة الجانبية ---------- */
+  const sidebar = $('#sidebar'), overlay = $('#overlay');
+  function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('open'); }
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('open'); }
+  $('#menuBtn').onclick = openSidebar;
+  overlay.onclick = closeSidebar;
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; closeSidebar(); if (!$('#playerModal').hidden) $('#playerClose').click(); });
+
+  /* ---------- أحداث عامة ---------- */
+  view.addEventListener('click', e => {
+    const epEl = e.target.closest('[data-anime][data-ep]');
+    if (epEl) {
+      const anime = getAnime(epEl.dataset.anime);
+      const ep = anime && anime.episodes.find(x => x.id === epEl.dataset.ep);
+      if (anime && ep) {
+        const w = asList(LS.get('ha_watched', []));
+        if (!w.includes(ep.id)) LS.set('ha_watched', [...w, ep.id]);
+        remember(anime);
+        Player.open(anime, ep);
+      }
+      return;
+    }
+    const histEl = e.target.closest('[data-anime][data-epnum]');
+    if (histEl) {
+      const anime = getAnime(histEl.dataset.anime);
+      const ep = anime && anime.episodes.find(x => x.id === histEl.dataset.epnum);
+      if (anime && ep) Player.open(anime, ep);
+      return;
+    }
+    const linkEl = e.target.closest('[data-anime-link]');
+    if (linkEl) { location.hash = '#/anime/' + linkEl.dataset.animeLink; }
+  });
+
+  view.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  window.addEventListener('hashchange', route);
+  view.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  loadStored().catch(() => {}).then(() => { LS.del('ha_lib2'); route(); loadLibrary(); });
+  window.addEventListener('online', loadLibrary);
+
+  /* ---------- تسجيل Service Worker + شريط التحديث اليدوي ---------- */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const bar = document.getElementById('updateBar');
+    const applyBtn = document.getElementById('updateApplyBtn');
+    const dismissBtn = document.getElementById('updateDismissBtn');
+    let pendingWorker = null;
+    let swReloading = false;
+    let dismissedForVersion = false;
+
+    const showUpdateBar = worker => {
+      if (!worker || worker.state === 'redundant' || dismissedForVersion) return;
+      pendingWorker = worker;
+      if (bar) bar.hidden = false;
+    };
+
+    const applyPendingUpdate = () => {
+      if (!pendingWorker) return;
+      if (applyBtn) {
+        applyBtn.disabled = true;
+        applyBtn.textContent = 'جارٍ التحديث…';
+      }
+      pendingWorker.postMessage({ type: 'SKIP_WAITING' });
+    };
+
+    if (applyBtn) applyBtn.onclick = applyPendingUpdate;
+    if (dismissBtn) {
+      dismissBtn.onclick = () => {
+        dismissedForVersion = true;
+        if (bar) bar.hidden = true;
+      };
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swReloading) return;
+      swReloading = true;
+      if (bar) bar.hidden = true;
+      window.location.reload();
+    });
+
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        showUpdateBar(reg.waiting);
+      }
+
+      reg.addEventListener('updatefound', () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+            showUpdateBar(installing);
+          }
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          reg.update().catch(() => {});
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            showUpdateBar(reg.waiting);
+          }
+        }
+      });
+    }).catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
