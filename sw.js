@@ -1,4 +1,4 @@
-const APP_VERSION = '3.2';
+const APP_VERSION = '4.0';
 const STATIC_CACHE = 'hot-anime-static-' + APP_VERSION;
 const IMAGE_CACHE = 'hot-anime-images-' + APP_VERSION;
 const MAX_IMAGES = 350;

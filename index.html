@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.2">
+<meta name="app-version" content="4.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; media-src https: blob:; connect-src https:; frame-src https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -205,6 +205,34 @@ select{background:var(--surface-2);color:var(--text);border:0;border-radius:4px;
   .update-bar{inset:auto 24px 24px auto;max-width:420px;width:calc(100% - 48px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v4.0 — شريط الأنميات الحديثة المتحرك، الهياكل العظمية، وتعدد الفلاتر */
+.ticker-wrap{position:relative;overflow:hidden;width:100%;padding:8px 0 4px;background:linear-gradient(90deg,rgba(229,32,46,.14),rgba(20,21,25,.92) 20%,rgba(20,21,25,.92) 80%,rgba(229,32,46,.14));border-block:1px solid var(--line)}
+.ticker-track{display:flex;gap:12px;width:max-content;padding-inline:var(--pad);animation:tickerRTL 48s linear infinite;will-change:transform}
+.ticker-wrap:hover .ticker-track,.ticker-wrap:focus-within .ticker-track{animation-play-state:paused}
+.ticker-card{display:flex;align-items:center;gap:10px;min-width:240px;max-width:280px;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);flex-shrink:0;text-align:start}
+.ticker-card:hover{border-color:var(--red)}
+.ticker-card img{width:42px;height:58px;object-fit:cover;border-radius:4px;flex-shrink:0}
+.ticker-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ticker-title{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker-sub{font-size:11px;color:var(--muted)}
+@keyframes tickerRTL{0%{transform:translateX(0)}100%{transform:translateX(50%)}}
+html[dir="ltr"] .ticker-track{animation-name:tickerLTR}
+@keyframes tickerLTR{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+
+.skeleton-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px 12px;padding:0 var(--pad)}
+.skeleton-card{aspect-ratio:2/3;border-radius:6px;background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 50%,var(--surface) 75%);background-size:200% 100%;animation:skel 1.2s ease-in-out infinite}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.filter-panel{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--pad) 10px;align-items:center}
+.filter-panel select,.filter-panel input{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:700 13px var(--font)}
+.banner-box{position:relative;height:190px;overflow:hidden;background:var(--surface)}
+.banner-box img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:0 var(--pad)}
+.meta-chip-group{display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--pad) 8px}
+.lang-pill{padding:6px 12px;border-radius:999px;background:var(--surface-2);font-size:12px;font-weight:800;border:1px solid var(--line)}
+
 </style>
 </head>
 <body>
@@ -242,6 +270,7 @@ select{background:var(--surface-2);color:var(--text);border:0;border-radius:4px;
       <span class="brand-text">HOT <b>ANIME</b></span>
     </a>
     <nav class="top-nav"><a href="#/" data-nav="home">الرئيسية</a><a href="#/animes" data-nav="animes">المكتبة</a><a href="#/categories" data-nav="categories">التصنيفات</a><a href="#/favorites" data-nav="favorites">المفضلة</a></nav>
+    <button class="lang-pill" id="langToggle" type="button" aria-label="Switch Language">EN</button>
     <a href="#/search" class="icon-btn" aria-label="بحث">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </a>
@@ -270,7 +299,7 @@ select{background:var(--surface-2);color:var(--text);border:0;border-radius:4px;
       <li><a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9A7 7 0 0 0 15 5.1L14.7 2.6H9.3L9 5.1a7 7 0 0 0-1.6 1.7l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 1.6 1.7l.3 2.5h5.4l.3-2.5a7 7 0 0 0 1.6-1.7l2.3.9 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>الإعدادات</a></li>
       <li><a href="#/about" data-nav="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8h.01M11 12h1v4h1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>حول التطبيق</a></li>
     </ul>
-    <div class="sidebar-foot">الإصدار 3.2</div>
+    <div class="sidebar-foot" id="sidebarVersion">الإصدار 4.0</div>
   </nav>
 
   <!-- المحتوى -->
@@ -891,8 +920,30 @@ const Player = (() => {
     </article>`;
 
   // ===== مكتبة AniList + IndexedDB دائم بنسخ احتياطية =====
-  const AR = { Action:'أكشن', Adventure:'مغامرات', Comedy:'كوميديا', Drama:'دراما', Fantasy:'فانتازيا', Horror:'رعب', Mystery:'غموض', Romance:'رومانسي', Sports:'رياضة', 'Sci-Fi':'خيال علمي', 'Slice of Life':'شريحة من الحياة', Supernatural:'خارق للطبيعة', Thriller:'إثارة', Psychological:'نفسي', Mecha:'ميكا', Music:'موسيقى' };
-  const FIELDS = 'id title{romaji english} coverImage{extraLarge} genres seasonYear averageScore description(asHtml:false) trailer{id site} externalLinks{url site type} status format episodes duration season studios(isMain:true){nodes{name}} siteUrl idMal updatedAt popularity';
+  const AR = {
+    Action:'أكشن', Adventure:'مغامرات', Comedy:'كوميديا', Drama:'دراما', Fantasy:'فانتازيا',
+    Horror:'رعب', Mystery:'غموض', Romance:'رومانسي', Sports:'رياضة', 'Sci-Fi':'خيال علمي',
+    'Slice of Life':'شريحة من الحياة', Supernatural:'خارق للطبيعة', Thriller:'إثارة',
+    Psychological:'نفسي', Mecha:'ميكا', Music:'موسيقى', Ecchi:'إيتشي', Mahou Shoujo:'فتيات ساحرات'
+  };
+  const EXTRA_CATEGORIES = [
+    'شونين','شوجو','سينين','جوسي','إيسيكاي','تناسخ','سفر عبر الزمن','فنون قتالية','ساموراي',
+    'عسكري','تاريخي','فضاء','ما بعد الكارثة','بقاء','جريمة','تحقيق','أساطير','شياطين',
+    'مصاصو دماء','أشباح','وحوش','عائلي','طبخ','حيوانات أليفة','تعليمي','أطفال','مدرسة',
+    'حياة مهنية','طبي','سباقات','محاكاة ساخرة','هجاء','مأساة','حريم','حريم معكوس','يوري (GL)'
+  ];
+  EXTRA_CATEGORIES.forEach(c => { if (!DATA.categories.includes(c)) DATA.categories.push(c); });
+  let LANG = LS.get('ha_lang', 'ar');
+  const t = (ar, en) => LANG === 'en' ? en : ar;
+  function applyLang() {
+    document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
+    document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+    const btn = document.getElementById('langToggle');
+    if (btn) btn.textContent = LANG === 'en' ? 'AR' : 'EN';
+    const sv = document.getElementById('sidebarVersion');
+    if (sv) sv.textContent = (LANG === 'en' ? 'Version ' : 'الإصدار ') + '4.0';
+  }
+  const FIELDS = 'id title{romaji english native} coverImage{extraLarge} bannerImage genres tags{name rank isMediaSpoiler isAdult} synonyms source countryOfOrigin seasonYear averageScore popularity favourites description(asHtml:false) trailer{id site} externalLinks{url site type} status format episodes duration season studios(isMain:true){nodes{name}} relations{edges{relationType node{id title{romaji english} coverImage{extraLarge} format}}} recommendations(perPage:8){nodes{mediaRecommendation{id title{romaji english} coverImage{extraLarge} averageScore}}} siteUrl idMal updatedAt';
   const https = u => typeof u === 'string' && u.startsWith('https://');
 
   function toAnime(m) {
@@ -917,6 +968,25 @@ const Player = (() => {
       categories: arr(m.genres).map(g => AR[g]).filter(Boolean),
       year: Number(m.seasonYear) || null, score: Number(m.averageScore) / 10 || null,
       links: arr(m.externalLinks).filter(l => l.type === 'STREAMING' && https(l.url)).slice(0, 4),
+      banner: m.bannerImage && https(m.bannerImage) ? m.bannerImage : null,
+      nativeTitle: m.title && m.title.native ? String(m.title.native) : '',
+      synonyms: arr(m.synonyms).slice(0, 6),
+      sourceMaterial: m.source || '',
+      popularity: Number(m.popularity) || 0,
+      favourites: Number(m.favourites) || 0,
+      tags: arr(m.tags).filter(tg => tg && !tg.isAdult && !tg.isMediaSpoiler).slice(0, 12).map(tg => tg.name),
+      relations: arr(m.relations && m.relations.edges).slice(0, 8).map(ed => ({
+        relation: ed.relationType,
+        id: ed.node && ed.node.id,
+        title: ed.node && ed.node.title && (ed.node.title.english || ed.node.title.romaji),
+        cover: ed.node && ed.node.coverImage && https(ed.node.coverImage.extraLarge) ? ed.node.coverImage.extraLarge : null
+      })).filter(x => x.id && x.title),
+      recommendations: arr(m.recommendations && m.recommendations.nodes).map(n => n && n.mediaRecommendation).filter(Boolean).slice(0, 8).map(r => ({
+        id: r.id,
+        title: r.title && (r.title.english || r.title.romaji),
+        cover: r.coverImage && https(r.coverImage.extraLarge) ? r.coverImage.extraLarge : null,
+        score: Number(r.averageScore) / 10 || null
+      })).filter(x => x.id && x.title),
       episodes: hasTrailer ? [{ id: id + '-tr', number: 1, trailer: true, title: 'الإعلان الرسمي', youtube: 'https://youtu.be/' + t.id, sources: [] }] : [{ id: id + '-e1', number: 1, title: 'الحلقة 1', sources: [] }]
     };
   }
@@ -1149,6 +1219,12 @@ const Player = (() => {
             </div>
           </div>
         </section>
+        ${(() => {
+          const tickerItems = [...trending, ...byIds('popular')].filter(a => a && a.cover).slice(0, 12);
+          if (!tickerItems.length) return '';
+          const cards = tickerItems.map(a => `<button type="button" class="ticker-card" data-anime-link="${a.id}"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"><span class="ticker-meta"><span class="ticker-title">${esc(a.title)}</span><span class="ticker-sub">${esc((a.categories[0] || a.year || t('حديث','NEW')))}</span></span></button>`).join('');
+          return `<div class="ticker-wrap" aria-label="${t('شريط الأنميات الحديثة','Latest Anime Ticker')}"><div class="ticker-track">${cards}${cards}</div></div>`;
+        })()}
         ${resume.length ? `<h2 class="section-title">تابع المشاهدة</h2><div class="hscroll wide">${resume.map(epCard).join('')}</div>` : ''}
         <h2 class="section-title">آخر الحلقات</h2>
         <div class="hscroll wide">${allEpisodes().slice(0, 15).map(epCard).join('')}</div>
@@ -1250,7 +1326,12 @@ const Player = (() => {
         </div>
         ${(a.links || []).length ? `<h2 class="section-title">شاهد الحلقات رسمياً</h2><div class="chips">${a.links.map(l => `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.site)}</a>`).join('')}</div>` : ''}
         ${(a.info || []).length ? `<h2 class="section-title">معلومات الأنمي</h2><div class="settings-list">${a.info.map(([k, v]) => `<div class="setting-row"><span class="s-desc">${k}</span><span class="s-label">${esc(v)}</span></div>`).join('')}</div>` : ''}
-        ${a.site ? `<div class="chips" style="margin-top:12px"><a class="chip" href="${esc(a.site)}" target="_blank" rel="noopener noreferrer">الصفحة على AniList</a></div>` : ''}
+        ${a.banner ? `<div class="banner-box" style="margin-top:14px"><img src="${esc(a.banner)}" alt="" loading="lazy" decoding="async"></div>` : ''}
+        ${(a.nativeTitle || (a.synonyms && a.synonyms.length)) ? `<h2 class="section-title">${t('عناوين بديلة','Alternative Titles')}</h2><div class="meta-chip-group">${[a.nativeTitle, ...(a.synonyms || [])].filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>` : ''}
+        ${(a.tags && a.tags.length) ? `<h2 class="section-title">${t('الوسوم والمواضيع','Tags & Themes')}</h2><div class="meta-chip-group">${a.tags.map(tg => `<span class="tag">${esc(tg)}</span>`).join('')}</div>` : ''}
+        ${(a.relations && a.relations.length) ? `<h2 class="section-title">${t('أعمال مرتبطة','Related Anime')}</h2><div class="hscroll">${a.relations.map(r => `<article class="card" data-anime-link="al-${r.id}" tabindex="0" role="button"><div class="card-thumb" style="--h:355">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async">` : `<span class="thumb-fallback" data-letter="${esc((r.title||'?')[0])}">${esc(r.title)}</span>`}</div><div class="card-body"><div class="card-title">${esc(r.title)}</div><div class="card-sub">${esc(r.relation || '')}</div></div></article>`).join('')}</div>` : ''}
+        ${(a.recommendations && a.recommendations.length) ? `<h2 class="section-title">${t('توصيات مشابهة','Recommendations')}</h2><div class="hscroll">${a.recommendations.map(r => `<article class="card" data-anime-link="al-${r.id}" tabindex="0" role="button"><div class="card-thumb" style="--h:215">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async">` : `<span class="thumb-fallback" data-letter="${esc((r.title||'?')[0])}">${esc(r.title)}</span>`}</div><div class="card-body"><div class="card-title">${esc(r.title)}</div><div class="card-sub">${r.score ? '★ ' + r.score : ''}</div></div></article>`).join('')}</div>` : ''}
+        ${a.site ? `<div class="chips" style="margin-top:12px"><a class="chip" href="${esc(a.site)}" target="_blank" rel="noopener noreferrer">${t('الصفحة على AniList','View on AniList')}</a></div>` : ''}
         <h2 class="section-title">${a.remote ? (a.episodes[0].trailer ? 'الإعلان' : 'الحلقات') : 'الحلقات'}</h2>
         <div class="ep-list" style="--h:${hue(a)}">${a.episodes.map(e => `
           <div class="ep-item ${watched.includes(e.id) ? 'watched' : ''}" data-anime="${a.id}" data-ep="${e.id}" tabindex="0" role="button">
@@ -1369,7 +1450,7 @@ const Player = (() => {
             <circle cx="50" cy="50" r="7" fill="#0a0a0a" stroke="#e0e0e0" stroke-width="2"/>
           </svg>
           <h1 style="margin-bottom:4px">HOT <span style="color:var(--red-2)">ANIME</span></h1>
-          <p class="detail-desc" style="margin:8px auto 14px">الإصدار 3.2 • فترة تجريبية</p>
+          <p class="detail-desc" style="margin:8px auto 14px">الإصدار 4.0 • فترة تجريبية</p>
           <blockquote style="margin:0 auto 18px;padding:12px 16px;border-inline-start:3px solid var(--red);background:var(--surface);border-radius:6px;color:#e4e6ed;font-weight:700;font-size:14px">
             «الأنمي ليس مجرد رسوم متحركة، بل عالم يذكّرنا لماذا نحلم؛ والتجربة الحقيقية تبدأ حين يختفي الضجيج.»
           </blockquote>
@@ -1467,6 +1548,12 @@ const Player = (() => {
 
   window.addEventListener('hashchange', route);
   view.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+
+  const langBtn = document.getElementById('langToggle');
+  if (langBtn) {
+    applyLang();
+    langBtn.onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; LS.set('ha_lang', LANG); applyLang(); route(); };
+  }
 
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   loadStored().catch(() => {}).then(() => { LS.del('ha_lib2'); route(); loadLibrary(); });
